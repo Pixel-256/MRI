@@ -15,7 +15,7 @@ c = [
     0.98 0.85 0.78
     0.95 0.55 0.40
     0.93 0.25 0.12
-    0.93 0.00 0.00   % #ED0000 Lancet Red
+    0.90 0.08 0.06   % Lancet Red (微降饱和)
 ];
 
 cmap = interp1(linspace(0, 1, size(c,1)), c, linspace(0, 1, n));
