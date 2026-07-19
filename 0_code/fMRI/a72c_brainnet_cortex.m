@@ -1,7 +1,7 @@
-%% a10_brainnet_cortex_palm.m
+%% a72c_brainnet_cortex.m
 % 全脑 PALM 结果 → BrainNet 皮层图
 %
-% 输入: a7_run_group_comp (PALM) 产出的 FC_GroupStats_PALM
+% 输入: a72a_palm_wholebrain 产出的 FC_GroupStats_PALM
 %
 % 首次: BrainNet GUI 调参数:
 %   File → Load Surface(BrainMesh_ICBM152.nv) + Volume(随便选一个T.nii)

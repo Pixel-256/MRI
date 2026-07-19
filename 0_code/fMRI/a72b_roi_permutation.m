@@ -1,4 +1,4 @@
-%% a7.5_roi_permutation.m
+%% a72b_roi_permutation.m
 % ReHo / fALFF ROI 置换检验
 % 在 22 种子 ROI 处取值, 逐 ROI t 检验 + max-statistic 校正
 

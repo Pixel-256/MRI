@@ -1,6 +1,6 @@
 %% a9_export_stats_results.m
 % 统计结果汇总 -> CSV + 热图
-%   输入: a71_edge_permutation + a72_roi_permutation
+%   输入: a71_edge_permutation + a72b_roi_permutation
 
 addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));
 fMRI_path('add');
@@ -72,7 +72,7 @@ for metric = {'ReHo', 'fALFF'}
         copyfile(f, fullfile(out_root, [m '_roi_stats.csv']));
         fprintf('  %s_roi_stats.csv\n', m);
     else
-        fprintf('  未找到，请先跑 a72_roi_permutation\n');
+        fprintf('  未找到，请先跑 a72b_roi_permutation\n');
     end
 end
 

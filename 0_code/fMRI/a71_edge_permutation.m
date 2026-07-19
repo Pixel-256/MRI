@@ -1,4 +1,4 @@
-%% a7_edge_permutation.m
+%% a71_edge_permutation.m
 % FC edge 矩阵置换检验 (22x22)
 % 逐边缘 t 检验 + max-statistic 全矩阵 FWE 校正
 % 输入: a5 产出的 EdgeFiles/<subj>_<grp>_edge.edge

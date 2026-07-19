@@ -158,7 +158,7 @@ BrainNet_Data/
 
 ## Step 9 — ReHo / fALFF ROI 置换检验
 
-**脚本**: `0_code/fMRI/a72_roi_permutation.m`
+**脚本**: `0_code/fMRI/a72b_roi_permutation.m`
 **操作**: MATLAB Desktop F5（全自动，~30s）
 
 **输入**: `ReHo/<subj>_ReHo_s6.nii`, `fALFF/<subj>_fALFF_s6.nii`
@@ -260,15 +260,15 @@ Option → Save Config → 保存到 D:\MRI\result\BrainNet_cfg.mat
           ↓ ~10s
 9. 打开 a71_edge_permutation.m → F5（Pipeline 1: edge 置换检验）
           ↓
-10. 打开 a72_palm_wholebrain.m → F5（Pipeline 2: 全脑 PALM）
+10. 打开 a72a_palm_wholebrain.m → F5（Pipeline 2: 全脑 PALM）
           ↓
-11. 打开 a72_roi_permutation.m → F5（Pipeline 2: ReHo/fALFF ROI）
+11. 打开 a72b_roi_permutation.m → F5（Pipeline 2: ReHo/fALFF ROI）
           ↓
 12. 首次: BrainNet GUI 调参数（球棍图 cfg）
      以后: 打开 a8_batch_brainnet_export.m → F5（Pipeline 1: 球棍图+热图）
           ↓
 13. 首次: BrainNet GUI 调参数（皮层图 cfg）
-     以后: 打开 a72_brainnet_cortex.m → F5（Pipeline 2: 皮层图）
+     以后: 打开 a72c_brainnet_cortex.m → F5（Pipeline 2: 皮层图）
           ↓
 14. 打开 a9_export_stats_results.m → F5（导出 CSV）
 ```

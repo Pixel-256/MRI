@@ -36,7 +36,9 @@ a3_batch_fc_analysis.m           ← 22 种子点 FC 计算（~10min）
 a4_batch_coreg_fc_to_mni.m       ← MNI 配准（~5min）
 a5_extract_edge_matrix.m         ← 22×22 连接矩阵（~1min）
 a6_organize_brainnet_files.m     ← 整理 BrainNet 文件（~10s）
-a7_run_group_comp.m              ← MDD vs BD 组比较
+a7_edge_permutation/             → a71: edge 矩阵置换
+a7_run_group_comp/               → a72: PALM 全脑
+a7.5_roi_permutation/            → a72: ReHo/fALFF ROI 置换
 a8_batch_brainnet_export.m       ← BrainNet 出图
 ```
 

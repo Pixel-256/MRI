@@ -1,4 +1,4 @@
-%% a7_run_group_comp.m
+%% a72a_palm_wholebrain.m
 % 组间比较：MDD vs BD — PALM 置换检验（TFCE + FWE）
 % 依赖：DPABI y_GroupAnalysis_PermutationTest_Image + PALM
 
