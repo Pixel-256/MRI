@@ -105,39 +105,45 @@ for s = 1:length(subjects)
     end
 end
 
-% 组平均
-gm_out = fullfile(out_root, 'MDD_mean');
-mkdir(gm_out);
-for si = 1:length(seeds)
-    src = fullfile(mni_root, 'Group_Mean', ['MDD_mean_wzFC_' seeds{si} '.nii']);
-    if exist(src, 'file')
-        copyfile(src, fullfile(gm_out, ['MDD_mean_wzFC_' seeds{si} '.nii']), 'f');
-    end
-end
-% 组平均 node（从 MNI 空间组平均 wzFC 提取）
-node_file = fullfile(gm_out, 'MDD_mean.node');
-fid = fopen(node_file, 'w');
-for si = 1:length(seeds)
-    sc = seed_coords(si);
-    mni_file = fullfile(mni_root, 'Group_Mean', ['MDD_mean_wzFC_' sc.name '.nii']);
-    fc_val = 0;
-    if exist(mni_file, 'file')
-        V = spm_vol(mni_file);
-        vx = V.mat \ [sc.coord(:); 1];
-        vx = round(vx(1:3));
-        if all(vx >= 1) && vx(1) <= V.dim(1) && vx(2) <= V.dim(2) && vx(3) <= V.dim(3)
-            [x, y, z] = ndgrid(max(1,vx(1)-1):min(V.dim(1),vx(1)+1), ...
-                                max(1,vx(2)-1):min(V.dim(2),vx(2)+1), ...
-                                max(1,vx(3)-1):min(V.dim(3),vx(3)+1));
-            vals = spm_sample_vol(V, x(:), y(:), z(:), 1);
-            fc_val = mean(vals(isfinite(vals)));
-            if isnan(fc_val); fc_val = 0; end
+% 组平均（MDD + BD）
+for grp = {'MDD', 'BD'}
+    grp_name = grp{1};
+    gm_out = fullfile(out_root, [grp_name '_mean']);
+    mkdir(gm_out);
+
+    % Volume
+    for si = 1:length(seeds)
+        src = fullfile(mni_root, 'Group_Mean', [grp_name '_mean_wzFC_' seeds{si} '.nii']);
+        if exist(src, 'file')
+            copyfile(src, fullfile(gm_out, [grp_name '_mean_wzFC_' seeds{si} '.nii']), 'f');
         end
     end
-    fprintf(fid, '%.1f %.1f %.1f %.4f %d %s\n', ...
-            sc.coord(1), sc.coord(2), sc.coord(3), fc_val, 6, sc.name);
+
+    % Node
+    node_file = fullfile(gm_out, [grp_name '_mean.node']);
+    fid = fopen(node_file, 'w');
+    for si = 1:length(seeds)
+        sc = seed_coords(si);
+        mni_file = fullfile(mni_root, 'Group_Mean', [grp_name '_mean_wzFC_' sc.name '.nii']);
+        fc_val = 0;
+        if exist(mni_file, 'file')
+            V = spm_vol(mni_file);
+            vx = V.mat \ [sc.coord(:); 1];
+            vx = round(vx(1:3));
+            if all(vx >= 1) && vx(1) <= V.dim(1) && vx(2) <= V.dim(2) && vx(3) <= V.dim(3)
+                [x, y, z] = ndgrid(max(1,vx(1)-1):min(V.dim(1),vx(1)+1), ...
+                                    max(1,vx(2)-1):min(V.dim(2),vx(2)+1), ...
+                                    max(1,vx(3)-1):min(V.dim(3),vx(3)+1));
+                vals = spm_sample_vol(V, x(:), y(:), z(:), 1);
+                fc_val = mean(vals(isfinite(vals)));
+                if isnan(fc_val); fc_val = 0; end
+            end
+        end
+        fprintf(fid, '%.1f %.1f %.1f %.4f %d %s\n', ...
+                sc.coord(1), sc.coord(2), sc.coord(3), fc_val, 6, sc.name);
+    end
+    fclose(fid);
 end
-fclose(fid);
 if exist(fullfile(edge_dir, 'MDD_mean_edge.edge'), 'file')
     copyfile(fullfile(edge_dir, 'MDD_mean_edge.edge'), fullfile(gm_out, 'MDD_mean_edge.edge'), 'f');
 end

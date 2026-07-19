@@ -114,23 +114,32 @@ for s = 1:length(subjects)
     end
 end
 
-% 组平均
+% 组平均（按分组）
 gm_dir = fullfile(out_root, 'Group_Mean');
 if ~exist(gm_dir, 'dir'); mkdir(gm_dir); end
+
+mdd_subjs = {'Huang_Ji_P4312926_29631', 'Qian_Jin_Hao_P4354519_31578'};
+bd_subjs = {'Xiong_Yi_Qi_P4355644_31630', 'Zhang_Yan_P4314215_29685'};
+
 for si = 1:length(seeds)
-    V = spm_vol(fullfile(out_root, subjects{1}, ['wzFC_' seeds{si} '.nii']));
-    d = zeros(V.dim);
-    n = 0;
-    for s = 1:length(subjects)
-        f = fullfile(out_root, subjects{s}, ['wzFC_' seeds{si} '.nii']);
-        if exist(f, 'file')
-            d = d + spm_read_vols(spm_vol(f));
-            n = n + 1;
+    for grp = {'MDD', 'BD'}
+        grp_name = grp{1};
+        if strcmp(grp_name, 'MDD'); subj_list = mdd_subjs; else; subj_list = bd_subjs; end
+
+        V = spm_vol(fullfile(out_root, subj_list{1}, ['wzFC_' seeds{si} '.nii']));
+        d = zeros(V.dim);
+        n = 0;
+        for s = 1:length(subj_list)
+            f = fullfile(out_root, subj_list{s}, ['wzFC_' seeds{si} '.nii']);
+            if exist(f, 'file')
+                d = d + spm_read_vols(spm_vol(f));
+                n = n + 1;
+            end
         end
-    end
-    if n > 0
-        V.fname = fullfile(gm_dir, ['MDD_mean_wzFC_' seeds{si} '.nii']);
-        spm_write_vol(V, d / n);
+        if n > 0
+            V.fname = fullfile(gm_dir, [grp_name '_mean_wzFC_' seeds{si} '.nii']);
+            spm_write_vol(V, d / n);
+        end
     end
 end
 

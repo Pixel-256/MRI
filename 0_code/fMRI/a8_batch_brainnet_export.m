@@ -25,6 +25,7 @@ subjects = {
     'Xiong_Yi_Qi_P4355644_31630_BD'
     'Zhang_Yan_P4314215_29685_BD'
     'MDD_mean'
+    'BD_mean'
 };
 
 %% 1) 皮层图 — Volume 渲染
