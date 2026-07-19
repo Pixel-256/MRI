@@ -11,11 +11,11 @@
 
 ## Step 1 — 配置
 
-编辑 `0_code/MRS/pywu_OspreyProcessing.m`：
+编辑 `0_code/MRS/b2_pywu_OspreyProcessing.m`：
 
 ```matlab
 % 确认以下路径正确
-jobFileName = 'D:\MRI\Osprey\pywu_OspreyProcessing.m';
+jobFileName = 'D:\MRI\Osprey\b2_pywu_OspreyProcessing.m';
 % 确认被试列表和数据路径
 ```
 
@@ -66,7 +66,7 @@ OspreyJob → OspreyLoad → OspreyProcess → OspreyFit
 ```
 1. 把 GE P-file (.7) 放到 data/MRS/<subjID>/<seriesNum>/
           ↓
-2. MATLAB Desktop 打开 0_code/MRS/pywu_OspreyProcessing.m
+2. MATLAB Desktop 打开 0_code/MRS/b2_pywu_OspreyProcessing.m
    → 检查被试列表
    → F5
           ↓ 等跑完

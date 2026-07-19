@@ -13,7 +13,7 @@
 
 ## Step 1 — 预处理
 
-**脚本**: `0_code/fMRI/batch_fMRI_preprocess_v2.m`
+**脚本**: `0_code/fMRI/a1_batch_fMRI_preprocess.m`
 **操作**: 在 MATLAB Desktop 中 F5 运行（全自动，无需 GUI）
 
 **输入**: `NIfTI/<subj>/` 下的 BOLD + T1 NIfTI
@@ -31,7 +31,7 @@
 
 ## Step 2 — DARTEL 归一化
 
-**脚本**: `0_code/fMRI/batch_dartel_normalize.m`
+**脚本**: `0_code/fMRI/a2_batch_dartel_normalize.m`
 **操作**: MATLAB Desktop F5（全自动，首次~3h）
 
 **输入**: 前一步的 `c1/c2*.nii` + `sr*.nii`
@@ -47,7 +47,7 @@
 
 ## Step 3 — 种子点 FC 计算
 
-**脚本**: `0_code/fMRI/batch_fc_analysis.m`
+**脚本**: `0_code/fMRI/a3_batch_fc_analysis.m`
 **操作**: MATLAB Desktop F5（全自动，新增种子点约 40s/个）
 
 **输入**: `wtemp_4d_dartel.nii`
@@ -72,7 +72,7 @@ Caudate_L/R  PCC          NAcc_L
 
 ## Step 4 — MNI 配准
 
-**脚本**: `0_code/fMRI/batch_coreg_fc_to_mni.m`
+**脚本**: `0_code/fMRI/a4_batch_coreg_fc_to_mni.m`
 **操作**: MATLAB Desktop F5（全自动，~5min）
 
 **输入**: `FC_Analysis/<subj>/zFC_*.nii`
@@ -87,7 +87,7 @@ Caudate_L/R  PCC          NAcc_L
 
 ## Step 5 — 连接矩阵
 
-**脚本**: `0_code/fMRI/extract_edge_matrix.m`
+**脚本**: `0_code/fMRI/a5_extract_edge_matrix.m`
 **操作**: MATLAB Desktop F5（全自动，~1min）
 
 **输入**: `FC_Analysis/<subj>/ROI_FC_*.txt`
@@ -102,7 +102,7 @@ Caudate_L/R  PCC          NAcc_L
 
 ## Step 6 — 整理 BrainNet 文件
 
-**脚本**: `0_code/fMRI/organize_brainnet_files.m`
+**脚本**: `0_code/fMRI/a6_organize_brainnet_files.m`
 **操作**: MATLAB Desktop F5（全自动，~10s）
 
 **输入**: FC_Analysis_MNI + NodeFiles + EdgeFiles
@@ -124,7 +124,7 @@ BrainNet_Data/
 
 ## Step 7 — 组比较
 
-**脚本**: `0_code/fMRI/run_group_comp.m`
+**脚本**: `0_code/fMRI/a7_run_group_comp.m`
 **操作**: MATLAB Desktop F5（弹 Overwrite? 时点 Yes）
 
 **输入**: `FC_Analysis/<subj>/FC_*.nii`
@@ -140,7 +140,7 @@ BrainNet_Data/
 
 ## Step 8 — BrainNet 出图
 
-**脚本**: `0_code/fMRI/batch_brainnet_export.m`
+**脚本**: `0_code/fMRI/a8_batch_brainnet_export.m`
 **操作**: 需先在 GUI 中 Save Config → 以后全自动
 
 **首次 GUI 调参**:
@@ -178,22 +178,22 @@ BrainNet_Data/
 ```
 1. 把 DICOM 放到 data/fMRI/<subj>/ 下
           ↓
-2. MATLAB Desktop 打开 batch_fMRI_preprocess_v2.m → F5
+2. MATLAB Desktop 打开 a1_batch_fMRI_preprocess.m → F5
           ↓ 等跑完
-3. 打开 batch_dartel_normalize.m → F5
+3. 打开 a2_batch_dartel_normalize.m → F5
           ↓ 等 ~3h
-4. 打开 batch_fc_analysis.m → F5
+4. 打开 a3_batch_fc_analysis.m → F5
           ↓ 等 ~10min
-5. 打开 batch_coreg_fc_to_mni.m → F5
+5. 打开 a4_batch_coreg_fc_to_mni.m → F5
           ↓ 等 ~5min
-6. 打开 extract_edge_matrix.m → F5
+6. 打开 a5_extract_edge_matrix.m → F5
           ↓ ~1min
-7. 打开 organize_brainnet_files.m → F5
+7. 打开 a6_organize_brainnet_files.m → F5
           ↓ ~10s
-8. 打开 run_group_comp.m → F5（弹窗点 Yes）
+8. 打开 a7_run_group_comp.m → F5（弹窗点 Yes）
           ↓
 9. 首次: BrainNet GUI 调参数 → Save Config
-   以后: 打开 batch_brainnet_export.m → F5
+   以后: 打开 a8_batch_brainnet_export.m → F5
 ```
 
 **GUI 操作步骤**: Step 8（首次调参）

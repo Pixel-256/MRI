@@ -5,13 +5,14 @@
 ```
 0_code/
 ├── MRS/                       ← 磁共振波谱 (MEGA-PRESS GABA)
-│   └── pywu_OspreyProcessing.m    # Osprey 批处理入口
+│   ├── b1_batch_process_MRS.m          # MRS 批处理
+│   └── b2_pywu_OspreyProcessing.m       # Osprey 处理入口
 │
 ├── fMRI/                      ← 功能磁共振 (BOLD)
 │   ├── 核心分析链 ──────────────────────
-│   ├── batch_fMRI_preprocess_v2.m    # ① 预处理
-│   ├── batch_dartel_normalize.m      # ② DARTEL 归一化
-│   ├── batch_fc_analysis.m           # ③ 种子点 FC 分析
+│   ├── a1_batch_fMRI_preprocess.m    # ① 预处理
+│   ├── a2_batch_dartel_normalize.m      # ② DARTEL 归一化
+│   ├── a3_batch_fc_analysis.m           # ③ 种子点 FC 分析
 │   │
 │   ├── utils/ ───────────────────────
 │   │   ├── fMRI_path.m               # SPM12 + DPABI 路径管理
@@ -29,15 +30,14 @@
 ## fMRI 分析链路
 
 ```
-batch_fMRI_preprocess_v2.m
-    ↓ 预处理（头动校正、配准、分割）
-batch_dartel_normalize.m
-    ↓ DARTEL 组模板 + MNI 归一化
-batch_fc_analysis.m
-    ↓ 种子点 FC 计算（7 种子点 × Fisher Z）
-FC_Analysis_MNI/  ← MNI 空间 wzFC 图
-    ↓
-BrainNet Viewer  ← 手动 3D 渲染出图
+a1_batch_fMRI_preprocess.m       ← 预处理（全自动）
+a2_batch_dartel_normalize.m      ← DARTEL 归一化（首次~3h）
+a3_batch_fc_analysis.m           ← 22 种子点 FC 计算（~10min）
+a4_batch_coreg_fc_to_mni.m       ← MNI 配准（~5min）
+a5_extract_edge_matrix.m         ← 22×22 连接矩阵（~1min）
+a6_organize_brainnet_files.m     ← 整理 BrainNet 文件（~10s）
+a7_run_group_comp.m              ← MDD vs BD 组比较
+a8_batch_brainnet_export.m       ← BrainNet 出图
 ```
 
 ## 中间数据

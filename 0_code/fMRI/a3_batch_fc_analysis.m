@@ -264,7 +264,7 @@ for s = 1:length(valid_subjects)
                 fc_file, ...           % 输出文件
                 '', ...                % 掩膜（空=全脑）
                 0, ...                 % IsMultipleLabel
-                params.detrend, ...    % 去趋势
+                params.detrend, ...    % 去趋势·
                 params.filter, ...     % 带通滤波
                 params.TR, ...         % TR
                 '', ...                % TemporalMask
