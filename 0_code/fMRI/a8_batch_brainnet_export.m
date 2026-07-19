@@ -48,6 +48,13 @@ for g = {'MDD_mean', 'BD_mean'}
     set(gca, 'XTick', 1:22, 'XTickLabel', labels, 'XTickLabelRotation', 45);
     set(gca, 'YTick', 1:22, 'YTickLabel', labels);
     set(gca, 'FontSize', 8);
+    % 浅灰网格线（格子之间）
+    hold on;
+    for k = 0.5:1:22.5
+        plot([k k], [0.5 22.5], 'Color', [0.85 0.85 0.85], 'LineWidth', 0.3);
+        plot([0.5 22.5], [k k], 'Color', [0.85 0.85 0.85], 'LineWidth', 0.3);
+    end
+    hold off;
     print(gcf, out, '-dpng', '-r200');
     close(gcf);
     fprintf('  热图 %s\n', grp);
