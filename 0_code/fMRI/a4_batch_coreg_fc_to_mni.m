@@ -64,9 +64,9 @@ for s = 1:length(subjects)
     if ~exist(subj_out, 'dir'); mkdir(subj_out); end
 
     for si = 1:length(seeds)
-        src = fullfile(fc_root, subjects{s}, ['FC_' seeds{si} '.nii']);
+        src = fullfile(fc_root, subjects{s}, ['zFC_' seeds{si} '.nii']);
         if ~exist(src, 'file')
-            fprintf('  ⏭ %s %s: 无 FC 文件\n', subjects{s}, seeds{si});
+            fprintf('  ⏭ %s %s: 无 zFC 文件\n', subjects{s}, seeds{si});
             continue;
         end
 

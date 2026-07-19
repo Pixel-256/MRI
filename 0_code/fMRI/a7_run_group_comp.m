@@ -32,9 +32,9 @@ for s = 1:length(valid_subjects)
     subj_temp = fullfile(temp_fc, valid_subjects{s});
     mkdir(subj_temp);
     for si = 1:length(seeds_names)
-        src = fullfile(fc_root, valid_subjects{s}, ['FC_' seeds_names{si} '.nii']);
+        src = fullfile(fc_root, valid_subjects{s}, ['zFC_' seeds_names{si} '.nii']);
         if exist(src, 'file')
-            copyfile(src, fullfile(subj_temp, ['FC_' seeds_names{si} '.nii']), 'f');
+            copyfile(src, fullfile(subj_temp, ['zFC_' seeds_names{si} '.nii']), 'f');
         end
     end
 end
@@ -51,7 +51,7 @@ for si = 1:length(seeds_names)
     % 收集两组文件
     g1 = {}; g2 = {};
     for s = 1:length(valid_subjects)
-        f = fullfile(temp_fc, valid_subjects{s}, ['FC_' seed '.nii']);
+        f = fullfile(temp_fc, valid_subjects{s}, ['zFC_' seed '.nii']);
         if exist(f, 'file')
             if strcmp(group_map(valid_subjects{s}), 'MDD')
                 g1{end+1} = f;
