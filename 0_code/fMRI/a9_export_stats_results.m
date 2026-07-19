@@ -42,7 +42,7 @@ for grp = {'MDD_mean', 'BD_mean'}
     imagesc(Z, [-1 1]); colormap(cmap_bwr); colorbar;
     title(sprintf('%s: FC connectivity (Fisher Z)', g), 'FontSize', 12);
     set(gca, 'XTick', 1:n_seeds, 'XTickLabel', seed_names_sym, 'XTickLabelRotation', 45);
-    set(gca, 'YTick', 1:n_seeds, 'XTickLabel', seed_names_sym, 'FontSize', 8);
+    set(gca, 'YTick', 1:n_seeds, 'YTickLabel', seed_names_sym, 'FontSize', 8);
     gray = [0.75 0.7 0.65]; hold on;
     for k = 0.5:1:n_seeds
         plot([k k], [0.5 n_seeds+0.5], 'Color', gray, 'LineWidth', 0.12);
