@@ -1,162 +1,200 @@
-# fMRI 处理流程
+# fMRI 操作手册
 
-## 数据
+## 原始数据
 
-- Ax_BOLD 静息态 fMRI（TR=900ms, 600vol, 66层, 2mm）
-- T1 结构像（3D_Sag_T1_BRAVO, 160层, 1mm）
+| 格式 | 位置 | 说明 |
+|------|------|------|
+| `.dcm` (DICOM) | `data/fMRI/<SubjectName>/<SeriesNum_SeriesName>/` | BOLD + T1 原始扫描 |
+| `.nii` | `result/fMRI_preproc/NIfTI/<subj>/<SeriesNum_SeriesName>/` | DICOM 转换后 |
+
+被试目录名格式：`<英文名>_<中文拼音>_P<患者号>_<序列号>`
 
 ---
 
-## 流程
-
-### Step 1: 预处理
+## Step 1 — 预处理
 
 **脚本**: `0_code/fMRI/batch_fMRI_preprocess_v2.m`
+**操作**: 在 MATLAB Desktop 中 F5 运行（全自动，无需 GUI）
 
-```matlab
-% MATLAB Desktop 运行
->> batch_fMRI_preprocess_v2
-```
+**输入**: `NIfTI/<subj>/` 下的 BOLD + T1 NIfTI
+**输出**: `preprocessed_v2/<subj>/FinalOutput/`
 
-处理：
-- Slice timing → Realign → Coregister (EPI→T1) → Segment → Normalize → Smooth
-- 输出: `result/fMRI_preproc/preprocessed_v2/<subj>/FinalOutput/`
+| 输出文件 | 说明 |
+|---------|------|
+| `r*.nii` | 头动校正后 BOLD |
+| `mean*.nii` | 平均 BOLD |
+| `c1/c2*.nii` | GM/WM 分割 |
+| `rp_*.txt` | 头动参数 |
+| `sr*.nii` | 归一化前 BOLD（slice-timed + realigned） |
 
 ---
 
-### Step 2: DARTEL 归一化
+## Step 2 — DARTEL 归一化
 
 **脚本**: `0_code/fMRI/batch_dartel_normalize.m`
+**操作**: MATLAB Desktop F5（全自动，首次~3h）
 
-```matlab
->> batch_dartel_normalize
-```
+**输入**: 前一步的 `c1/c2*.nii` + `sr*.nii`
+**输出**: `preprocessed_v2/<subj>/FinalOutput/`
 
-创建组模板 → MNI 归一化（需 c1/c2 分割结果 + flowfield）
-- 耗时: ~3h（首次创建模板）
-- 输出: `FinalOutput/wtemp_4d_dartel.nii`
+| 输出文件 | 说明 |
+|---------|------|
+| `wtemp_4d_dartel.nii` | MNI 空间 4D BOLD（~6GB） |
+| `Template_1_6.nii` | DARTEL 组模板 |
+| `u_rc1*.nii` | 流场文件 |
 
 ---
 
-### Step 3: FC 计算
+## Step 3 — 种子点 FC 计算
 
 **脚本**: `0_code/fMRI/batch_fc_analysis.m`
+**操作**: MATLAB Desktop F5（全自动，新增种子点约 40s/个）
 
-```matlab
->> batch_fc_analysis
+**输入**: `wtemp_4d_dartel.nii`
+**输出**: `result/fMRI_preproc/FC_Analysis/`
+
+| 输出文件 | 说明 |
+|---------|------|
+| `<subj>/zFC_<seed>.nii` | 全脑 FC 图（Fisher Z, DARTEL 空间） |
+| `<subj>/FC_<seed>.nii` | 全脑 FC 图（原始值） |
+| `<subj>/ROI_FC_<seed>.txt` | 种子点平均时间序列 |
+| `NodeFiles/<subj>_<group>.node` | 种子坐标文件（BrainNet 球形图用） |
+
+**22 个种子点**:
 ```
-
-22 种子点全脑功能连接：
-- DLPFC_L/R, ACC, sgACC, Thalamus_L/R
-- Amygdala_L/R, Insula_L/R, Hippocampus_L/R
-- mPFC, OFC_L/R, Precuneus, Auditory_L/R
-- Caudate_L/R, PCC, NAcc_L
-
-输出：
-| 文件 | 路径 |
-|------|------|
-| FC 图 (DARTEL) | `FC_Analysis/<subj>/FC_*.nii` |
-| ROI 时间序列 | `FC_Analysis/<subj>/ROI_FC_*.txt` |
-| Node 文件 | `FC_Analysis/NodeFiles/<subj>_<group>.node` |
+DLPFC_L/R    ACC          sgACC        Thalamus_L/R
+Amygdala_L/R Insula_L/R   Hippocampus_L/R
+mPFC         OFC_L/R      Precuneus    Auditory_L/R
+Caudate_L/R  PCC          NAcc_L
+```
 
 ---
 
-### Step 4: MNI 配准
+## Step 4 — MNI 配准
 
 **脚本**: `0_code/fMRI/batch_coreg_fc_to_mni.m`
+**操作**: MATLAB Desktop F5（全自动，~5min）
 
-```matlab
->> batch_coreg_fc_to_mni
-```
+**输入**: `FC_Analysis/<subj>/zFC_*.nii`
+**输出**: `result/fMRI_preproc/FC_Analysis_MNI/<subj>/wzFC_*.nii`
 
-将 DARTEL 空间 FC 图配准到 MNI 空间。
-输出: `FC_Analysis_MNI/<subj>/wzFC_*.nii`
+| 输出 | 说明 |
+|------|------|
+| `wzFC_<seed>.nii` | MNI 空间 FC 图（61×73×61 @3mm） |
+| `Group_Mean/MDD_mean_wzFC_*.nii` | MDD 组平均 |
 
 ---
 
-### Step 5: 连接矩阵
+## Step 5 — 连接矩阵
 
 **脚本**: `0_code/fMRI/extract_edge_matrix.m`
+**操作**: MATLAB Desktop F5（全自动，~1min）
 
-```matlab
->> extract_edge_matrix
-```
+**输入**: `FC_Analysis/<subj>/ROI_FC_*.txt`
+**输出**: `FC_Analysis/EdgeFiles/`
 
-从 ROI 时间序列计算 22×22 种子间连接矩阵（Fisher Z）。
-输出: `FC_Analysis/EdgeFiles/*_edge.edge`
+| 输出 | 说明 |
+|------|------|
+| `<subj>_<group>_edge.edge` | 22×22 加权矩阵（Fisher Z） |
+| `<subj>_<group>_edge_binary.edge` | 22×22 二值矩阵（\|z\|>0.1） |
 
 ---
 
-### Step 6: 整理 BrainNet 文件
+## Step 6 — 整理 BrainNet 文件
 
 **脚本**: `0_code/fMRI/organize_brainnet_files.m`
+**操作**: MATLAB Desktop F5（全自动，~10s）
 
-```matlab
->> organize_brainnet_files
+**输入**: FC_Analysis_MNI + NodeFiles + EdgeFiles
+**输出**: `result/BrainNet_Data/`
+
 ```
-
-将 volume/node/edge 复制到统一目录。
-输出: `result/BrainNet_Data/<subj_group>/`
+BrainNet_Data/
+├── Huang_Ji_P4312926_29631_MDD/
+│   ├── wzFC_*.nii      ← 22 个全脑 FC 图
+│   ├── *_MDD.node      ← 种子坐标
+│   └── *_MDD_edge.edge ← 连接矩阵
+├── Qian_Jin_Hao_*_MDD/
+├── Xiong_Yi_Qi_*_BD/
+├── Zhang_Yan_*_BD/
+└── MDD_mean/
+```
 
 ---
 
-### Step 7: 组比较
+## Step 7 — 组比较
 
 **脚本**: `0_code/fMRI/run_group_comp.m`
+**操作**: MATLAB Desktop F5（弹 Overwrite? 时点 Yes）
 
-```matlab
->> run_group_comp
-```
+**输入**: `FC_Analysis/<subj>/FC_*.nii`
+**输出**: `result/FC_GroupStats/<seed>/`
 
-SPM 双样本 t-test（MDD vs BD），每个种子点独立跑。
-输出: `result/FC_GroupStats/<seed>/`
+| 输出 | 说明 |
+|------|------|
+| `SPM.mat` | SPM 设计矩阵 |
+| `spmT_0001.nii` | MDD > BD T 统计图 |
+| `spmT_0002.nii` | BD > MDD T 统计图 |
 
 ---
 
-### Step 8: BrainNet 出图
+## Step 8 — BrainNet 出图
 
 **脚本**: `0_code/fMRI/batch_brainnet_export.m`
+**操作**: 需先在 GUI 中 Save Config → 以后全自动
 
+**首次 GUI 调参**:
 ```matlab
-% 首次：先 GUI 调参数保存配置
 >> addpath('D:\MRI\toolbox\fMRI常用工具包\fMRI常用工具包\BrainNet')
 >> BrainNet
-% Load Surface + Node/Edge/Volume
-% 调好颜色/阈值 → Option → Save Config → BrainNet_cfg.mat
+% File → Load Files
+%   Surface: .../BrainNet/Data/SurfTemplate/BrainMesh_ICBM152.nv
+%   Node:    BrainNet_Data/Huang_Ji_*_MDD/*.node （球形图）
+%   Edge:    BrainNet_Data/Huang_Ji_*_MDD/*.edge   （球棍图）
+%   Volume:  BrainNet_Data/Huang_Ji_*_MDD/wzFC_*.nii （皮层图）
+% Option → Node → Color: Colormap
+% Option → Edge → Draw: Threshold → 0.1
+% Option → Save Config → D:\MRI\result\BrainNet_cfg.mat
+% 关掉 GUI
+```
 
-% 然后批处理
+**批处理出图**:
+```matlab
 >> batch_brainnet_export
 ```
 
-三种图：
-| 类型 | 输入 | 说明 |
-|------|------|------|
-| 皮层图 | Surface + Volume | FC 全脑渲染 |
-| 球形图 | Surface + Node | 种子点分布 |
-| 球棍图 | Surface + Node + Edge | 种子网络 |
+**输出**: `result/BrainNet_Figures/` → PNG 图片
 
-输出: `result/BrainNet_Figures/`
+| 图类型 | 文件名示例 | 说明 |
+|--------|-----------|------|
+| 皮层图 | `MDD_mean_DLPFC_L_cortex.png` | FC 全脑渲染 |
+| 球形图 | `MDD_mean_spheres.png` | 种子点分布 |
+| 球棍图 | `MDD_mean_network.png` | 种子网络连接 |
 
 ---
 
-## 完整执行顺序
+## 完整操作顺序（无脑版）
 
 ```
-Step 1 预处理 (batch_fMRI_preprocess_v2)
-  → Step 2 DARTEL (batch_dartel_normalize) [首次3h]
-  → Step 3 FC (batch_fc_analysis) [~10min]
-  → Step 4 MNI (batch_coreg_fc_to_mni) [~5min]
-  → Step 5 Edge (extract_edge_matrix) [~1min]
-  → Step 6 整理 (organize_brainnet_files) [~10s]
-  → Step 7 组比较 (run_group_comp)
-  → Step 8 BrainNet (batch_brainnet_export)
+1. 把 DICOM 放到 data/fMRI/<subj>/ 下
+          ↓
+2. MATLAB Desktop 打开 batch_fMRI_preprocess_v2.m → F5
+          ↓ 等跑完
+3. 打开 batch_dartel_normalize.m → F5
+          ↓ 等 ~3h
+4. 打开 batch_fc_analysis.m → F5
+          ↓ 等 ~10min
+5. 打开 batch_coreg_fc_to_mni.m → F5
+          ↓ 等 ~5min
+6. 打开 extract_edge_matrix.m → F5
+          ↓ ~1min
+7. 打开 organize_brainnet_files.m → F5
+          ↓ ~10s
+8. 打开 run_group_comp.m → F5（弹窗点 Yes）
+          ↓
+9. 首次: BrainNet GUI 调参数 → Save Config
+   以后: 打开 batch_brainnet_export.m → F5
 ```
 
-## 被试分组
-
-| 被试 | 分组 |
-|------|:----:|
-| Huang_Ji_P4312926_29631 | MDD |
-| Qian_Jin_Hao_P4354519_31578 | MDD |
-| Xiong_Yi_Qi_P4355644_31630 | BD |
-| Zhang_Yan_P4314215_29685 | BD |
+**GUI 操作步骤**: Step 8（首次调参）
+**其余全自动**: 无需 GUI
