@@ -49,11 +49,11 @@ for g = {'MDD_mean', 'BD_mean'}
     set(gca, 'YTick', 1:22, 'YTickLabel', labels);
     set(gca, 'FontSize', 8);
     % 网格线（暖灰，混合红色）
-    gray = [0.70 0.65 0.62];
+    gray = [0.75 0.7 0.65];
     hold on;
     for k = 0.5:1:22.5
-        plot([k k], [0.5 22.5], 'Color', gray, 'LineWidth', 0.1);
-        plot([0.5 22.5], [k k], 'Color', gray, 'LineWidth', 0.1);
+        plot([k k], [0.5 22.5], 'Color', gray, 'LineWidth', 0.12);
+        plot([0.5 22.5], [k k], 'Color', gray, 'LineWidth', 0.12);
     end
     hold off;
     daspect([1 1 1]);
