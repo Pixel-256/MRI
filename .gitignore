@@ -1,9 +1,17 @@
+# 只跟踪自己的代码
 result/
 data/
 Osprey/
 toolbox/
 test_Tao/
 30562/
+papers/
 .claude/
 *.nii
 *.nii.gz
+*.pyc
+__pycache__/
+match_result.txt
+subj_group_temp.txt
+subj_group_full.txt
+subj_group_all.txt
