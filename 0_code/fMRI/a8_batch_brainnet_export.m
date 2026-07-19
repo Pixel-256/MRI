@@ -27,4 +27,29 @@ for g = {'MDD_mean', 'BD_mean'}
     end
 end
 
+%% 连接矩阵热图
+edge_dir = 'D:\MRI\result\fMRI_preproc\FC_Analysis\EdgeFiles';
+labels = {'DLPFC_L','DLPFC_R','ACC','sgACC','Thai_L','Thai_R',...
+          'Amyg_L','Amyg_R','Ins_L','Ins_R','Hipp_L','Hipp_R',...
+          'mPFC','OFC_L','OFC_R','Precun','Aud_L','Aud_R',...
+          'Cau_L','Cau_R','PCC','NAcc'};
+for g = {'MDD_mean', 'BD_mean'}
+    grp = g{1};
+    f = fullfile(edge_dir, [grp '_edge.edge']);
+    if ~exist(f, 'file'); continue; end
+    out = fullfile(out_dir, [grp '_connectivity_heatmap.png']);
+    if exist(out, 'file'); continue; end
+    Z = load(f);
+    figure('Position', [100 100 600 550], 'Visible', 'off');
+    imagesc(Z, [-0.5 0.5]);
+    colormap(winter); colorbar;
+    title([grp ' 功能连接矩阵'], 'FontSize', 14);
+    set(gca, 'XTick', 1:22, 'XTickLabel', labels, 'XTickLabelRotation', 45);
+    set(gca, 'YTick', 1:22, 'YTickLabel', labels);
+    set(gca, 'FontSize', 8);
+    print(gcf, out, '-dpng', '-r200');
+    close(gcf);
+    fprintf('  热图 %s\n', grp);
+end
+
 fprintf('\n输出: %s\n', out_dir);
