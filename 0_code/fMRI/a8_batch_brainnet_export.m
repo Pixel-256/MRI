@@ -3,6 +3,7 @@
 
 brainnet_path = 'D:\MRI\toolbox\fMRI常用工具包\fMRI常用工具包\BrainNet';
 addpath(brainnet_path);
+addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));  % BrainNet_MapCfg_v2
 
 brainnet_data = 'D:\MRI\result\BrainNet_Data';
 out_dir = 'D:\MRI\result\BrainNet_Figures';
@@ -22,10 +23,12 @@ if ~exist(cfg_file, 'file')
     EC.nod.size = 1;
     EC.nod.size_size = 6;
     EC.nod.lbl = 2;
+    EC.nod.CM = jet(64);               % 绕开 BrainNet bug
     EC.edg.draw = 1;
     EC.edg.draw_threshold = 0.1;
     EC.edg.size = 1;
     EC.edg.size_size = 0.5;
+    EC.edg.CM = ones(64,3)*0.38;       % 绕开 BrainNet bug
     EC.vol.px = 1;                  % 皮层图显示范围
     EC.vol.nx = -1;
     EC.vol.pn = 0.1;
@@ -42,7 +45,7 @@ for g = {'MDD_mean', 'BD_mean'}
     vol = fullfile(brainnet_data, grp, [grp '_wzFC_sgACC.nii']);
     out1 = fullfile(out_dir, [grp '_cortex.png']);
     if ~exist(out1, 'file') && exist(vol, 'file')
-        BrainNet_MapCfg(surf, vol, cfg_file, out1);
+        BrainNet_MapCfg_v2(surf, vol, cfg_file, out1);
         fprintf('  皮层 %s\n', grp);
     end
 
@@ -51,7 +54,7 @@ for g = {'MDD_mean', 'BD_mean'}
     edge_file = fullfile(brainnet_data, grp, [grp '_edge.edge']);
     out2 = fullfile(out_dir, [grp '_network.png']);
     if ~exist(out2, 'file') && exist(node_file, 'file') && exist(edge_file, 'file')
-        BrainNet_MapCfg(surf, node_file, edge_file, cfg_file, out2);
+        BrainNet_MapCfg_v2(surf, node_file, edge_file, cfg_file, out2);
         fprintf('  球棍 %s\n', grp);
     end
 end
