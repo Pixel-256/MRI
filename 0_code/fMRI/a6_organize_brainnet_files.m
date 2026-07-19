@@ -143,9 +143,12 @@ for grp = {'MDD', 'BD'}
                 sc.coord(1), sc.coord(2), sc.coord(3), fc_val, 6, sc.name);
     end
     fclose(fid);
-end
-if exist(fullfile(edge_dir, 'MDD_mean_edge.edge'), 'file')
-    copyfile(fullfile(edge_dir, 'MDD_mean_edge.edge'), fullfile(gm_out, 'MDD_mean_edge.edge'), 'f');
+
+    % Edge
+    edge_src = fullfile(edge_dir, [grp_name '_mean_edge.edge']);
+    if exist(edge_src, 'file')
+        copyfile(edge_src, fullfile(gm_out, [grp_name '_mean_edge.edge']), 'f');
+    end
 end
 
 fprintf('完成！输出: %s\n', out_root);
