@@ -19,3 +19,4 @@ parse_dicom*.py
 fmri_sequences.json
 subj_group_*.txt
 match_result.txt
+*.asv
