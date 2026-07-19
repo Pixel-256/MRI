@@ -44,7 +44,7 @@ for g = {'MDD_mean', 'BD_mean'}
     figure('Position', [100 100 600 550], 'Visible', 'off');
     imagesc(Z, [-0.5 0.5]);
     colormap(cmap_bwr); colorbar;
-    title([grp ' 功能连接矩阵'], 'FontSize', 14);
+%     title([grp ' 功能连接矩阵'], 'FontSize', 14);
     set(gca, 'XTick', 1:22, 'XTickLabel', labels, 'XTickLabelRotation', 45);
     set(gca, 'YTick', 1:22, 'YTickLabel', labels);
     set(gca, 'FontSize', 8);
