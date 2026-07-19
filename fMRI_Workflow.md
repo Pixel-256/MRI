@@ -141,7 +141,7 @@ BrainNet_Data/
 
 ## Step 8 — FC edge 置换检验
 
-**脚本**: `0_code/fMRI/a7_edge_permutation.m`
+**脚本**: `0_code/fMRI/a71_edge_permutation.m`
 **操作**: MATLAB Desktop F5（全自动，~30s）
 
 **输入**: `FC_Analysis/EdgeFiles/<subj>_<grp>_edge.edge`（22×22 Fisher Z 矩阵）
@@ -158,7 +158,7 @@ BrainNet_Data/
 
 ## Step 9 — ReHo / fALFF ROI 置换检验
 
-**脚本**: `0_code/fMRI/a7_5_roi_permutation.m`
+**脚本**: `0_code/fMRI/a72_roi_permutation.m`
 **操作**: MATLAB Desktop F5（全自动，~30s）
 
 **输入**: `ReHo/<subj>_ReHo_s6.nii`, `fALFF/<subj>_fALFF_s6.nii`
@@ -173,7 +173,7 @@ BrainNet_Data/
 
 ---
 
-## Step 10 — BrainNet 出图
+## Step 10 — BrainNet 出图 (共同)
 
 出 4 张图：MDD_mean + BD_mean 各一张皮层图、一张球棍图。
 
@@ -258,15 +258,20 @@ Option → Save Config → 保存到 D:\MRI\result\BrainNet_cfg.mat
           ↓ ~1min
 8. 打开 a6_organize_brainnet_files.m → F5
           ↓ ~10s
-9. 打开 a7_run_group_comp.m → F5（FC 置换检验）
+9. 打开 a71_edge_permutation.m → F5（Pipeline 1: edge 置换检验）
           ↓
-10. 打开 a7_5_reho_falff_stats.m → F5（ReHo/fALFF 置换检验）
+10. 打开 a72_palm_wholebrain.m → F5（Pipeline 2: 全脑 PALM）
           ↓
-11. 首次: BrainNet GUI 调参数 → Save Config
-    以后: 打开 a8_batch_brainnet_export.m → F5
+11. 打开 a72_roi_permutation.m → F5（Pipeline 2: ReHo/fALFF ROI）
           ↓
-12. 打开 a9_export_stats_results.m → F5（导出 Excel + 热图）
+12. 首次: BrainNet GUI 调参数（球棍图 cfg）
+     以后: 打开 a8_batch_brainnet_export.m → F5（Pipeline 1: 球棍图+热图）
+          ↓
+13. 首次: BrainNet GUI 调参数（皮层图 cfg）
+     以后: 打开 a72_brainnet_cortex.m → F5（Pipeline 2: 皮层图）
+          ↓
+14. 打开 a9_export_stats_results.m → F5（导出 CSV）
 ```
 
-**GUI 操作步骤**: Step 11（首次调参）
+**GUI 操作步骤**: Step 12（球棍图 cfg）和 Step 13（皮层图 cfg）各需首次调参
 **其余全自动**: 无需 GUI
