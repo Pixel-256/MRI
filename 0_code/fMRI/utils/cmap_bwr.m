@@ -19,6 +19,8 @@ c = [
     0.70 0.03 0.02   % Red    1.0 (R=0.7)
 ];
 
-cmap = interp1(linspace(0, 1, size(c,1)), c, linspace(0, 1, n), 'pchip');
+% 非线性位置：近白区慢变（值->白），远白区快变（值->鲜艳）
+pos = [0, 0.08, 0.16, 0.25, 0.37, 0.50, 0.58, 0.66, 0.78, 0.90, 1.0];
+cmap = interp1(pos, c, linspace(0, 1, n), 'pchip');
 cmap = max(0, min(1, cmap));
 end
