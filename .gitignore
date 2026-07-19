@@ -15,3 +15,7 @@ match_result.txt
 subj_group_temp.txt
 subj_group_full.txt
 subj_group_all.txt
+parse_dicom*.py
+fmri_sequences.json
+subj_group_*.txt
+match_result.txt
