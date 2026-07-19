@@ -7,6 +7,7 @@
 
 brainnet_path = 'D:\MRI\toolbox\fMRI常用工具包\fMRI常用工具包\BrainNet';
 addpath(brainnet_path);
+addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));  % cmap_bwr
 
 brainnet_data = 'D:\MRI\result\BrainNet_Data';
 out_dir = 'D:\MRI\result\BrainNet_Figures';
@@ -42,7 +43,7 @@ for g = {'MDD_mean', 'BD_mean'}
     Z = load(f);
     figure('Position', [100 100 600 550], 'Visible', 'off');
     imagesc(Z, [-0.5 0.5]);
-    colormap(winter); colorbar;
+    colormap(cmap_bwr); colorbar;
     title([grp ' 功能连接矩阵'], 'FontSize', 14);
     set(gca, 'XTick', 1:22, 'XTickLabel', labels, 'XTickLabelRotation', 45);
     set(gca, 'YTick', 1:22, 'YTickLabel', labels);
