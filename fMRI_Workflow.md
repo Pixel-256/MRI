@@ -140,36 +140,67 @@ BrainNet_Data/
 
 ## Step 8 — BrainNet 出图
 
-**脚本**: `0_code/fMRI/a8_batch_brainnet_export.m`
-**操作**: 需先在 GUI 中 Save Config → 以后全自动
+出 4 张图：MDD_mean + BD_mean 各一张皮层图、一张球棍图。
 
-**首次 GUI 调参**:
+**脚本**: `0_code/fMRI/a8_batch_brainnet_export.m`
+
+### 8a — 首次：GUI 手动调参 + 保存配置
+
 ```matlab
 >> addpath('D:\MRI\toolbox\fMRI常用工具包\fMRI常用工具包\BrainNet')
 >> BrainNet
-% File → Load Files
-%   Surface: .../BrainNet/Data/SurfTemplate/BrainMesh_ICBM152.nv
-%   Node:    BrainNet_Data/Huang_Ji_*_MDD/*.node （球形图）
-%   Edge:    BrainNet_Data/Huang_Ji_*_MDD/*.edge   （球棍图）
-%   Volume:  BrainNet_Data/Huang_Ji_*_MDD/wzFC_*.nii （皮层图）
-% Option → Node → Color: Colormap
-% Option → Edge → Draw: Threshold → 0.1
-% Option → Save Config → D:\MRI\result\BrainNet_cfg.mat
-% 关掉 GUI
 ```
 
-**批处理出图**:
+弹出 BrainNet Viewer 窗口后，按以下顺序操作：
+
+**① 加载文件**
+```
+File → Load Files
+  Surface file → Browse → 选 BrainMesh_ICBM152.nv
+    路径: ...\BrainNet\Data\SurfTemplate\BrainMesh_ICBM152.nv
+  Data file (node) → 留空
+  Data file (edge) → 留空
+  Data file (volume/mapping) → Browse → 随便选一个 wzFC 文件
+    路径: result\BrainNet_Data\MDD_mean\MDD_mean_wzFC_sgACC.nii
+  → OK
+```
+
+**② 调参数**
+```
+Option → Volume → Mapping
+  Display: Positive & Negative
+  Positive Range: 0.1 ~ 1.0
+  Negative Range: -1.0 ~ -0.1
+  Colormap: 选一个红蓝双色的
+
+Option → Layout
+  View: MediumView（4 视图）
+
+Option → Global
+  Background Color: 白色
+```
+
+**③ 保存配置**
+```
+Option → Save Config → 保存到 D:\MRI\result\BrainNet_cfg.mat
+```
+
+**④ 关掉 GUI**
+
+### 8b — 批处理出图
+
 ```matlab
->> batch_brainnet_export
+>> a8_batch_brainnet_export
 ```
 
-**输出**: `result/BrainNet_Figures/` → PNG 图片
+**输出**: `result/BrainNet_Figures/`
 
-| 图类型 | 文件名示例 | 说明 |
-|--------|-----------|------|
-| 皮层图 | `MDD_mean_DLPFC_L_cortex.png` | FC 全脑渲染 |
-| 球形图 | `MDD_mean_spheres.png` | 种子点分布 |
-| 球棍图 | `MDD_mean_network.png` | 种子网络连接 |
+| 文件 | 说明 |
+|------|------|
+| `MDD_mean_cortex.png` | MDD 组全脑皮层图 |
+| `BD_mean_cortex.png` | BD 组全脑皮层图 |
+| `MDD_mean_network.png` | MDD 组全脑球棍图 |
+| `BD_mean_network.png` | BD 组全脑球棍图 |
 
 ---
 
