@@ -45,7 +45,24 @@
 
 ---
 
-## Step 3 — 种子点 FC 计算
+## Step 3 — ReHo + fALFF
+
+**脚本**: `0_code/fMRI/a3_5_batch_reho_falff.m`
+**操作**: MATLAB Desktop F5（全自动，~5min/被试）
+
+**输入**: `preprocessed_v2/<subj>/FinalOutput/wtemp_4d_dartel.nii`
+**输出**: `result/fMRI_preproc/ReHo/`, `result/fMRI_preproc/fALFF/`
+
+| 输出 | 说明 |
+|------|------|
+| `<subj>_ReHo.nii` | 局部一致性（KCC，27 体素簇） |
+| `<subj>_fALFF.nii` | 分数低频振幅 |
+| `<subj>_ALFF.nii` | 低频振幅（原始，一般用 fALFF） |
+| `brain_mask_mni.nii` | MNI 空间脑掩膜 |
+
+---
+
+## Step 4 — 种子点 FC 计算
 
 **脚本**: `0_code/fMRI/a3_batch_fc_analysis.m`
 **操作**: MATLAB Desktop F5（全自动，新增种子点约 40s/个）
@@ -70,7 +87,7 @@ Caudate_L/R  PCC          NAcc_L
 
 ---
 
-## Step 4 — MNI 配准
+## Step 5 — MNI 配准
 
 **脚本**: `0_code/fMRI/a4_batch_coreg_fc_to_mni.m`
 **操作**: MATLAB Desktop F5（全自动，~5min）
@@ -85,7 +102,7 @@ Caudate_L/R  PCC          NAcc_L
 
 ---
 
-## Step 5 — 连接矩阵
+## Step 6 — 连接矩阵
 
 **脚本**: `0_code/fMRI/a5_extract_edge_matrix.m`
 **操作**: MATLAB Desktop F5（全自动，~1min）
@@ -100,7 +117,7 @@ Caudate_L/R  PCC          NAcc_L
 
 ---
 
-## Step 6 — 整理 BrainNet 文件
+## Step 7 — 整理 BrainNet 文件
 
 **脚本**: `0_code/fMRI/a6_organize_brainnet_files.m`
 **操作**: MATLAB Desktop F5（全自动，~10s）
@@ -122,23 +139,41 @@ BrainNet_Data/
 
 ---
 
-## Step 7 — 组比较
+## Step 8 — FC edge 置换检验
 
-**脚本**: `0_code/fMRI/a7_run_group_comp.m`
-**操作**: MATLAB Desktop F5（弹 Overwrite? 时点 Yes）
+**脚本**: `0_code/fMRI/a7_edge_permutation.m`
+**操作**: MATLAB Desktop F5（全自动，~30s）
 
-**输入**: `FC_Analysis/<subj>/FC_*.nii`
-**输出**: `result/FC_GroupStats/<seed>/`
+**输入**: `FC_Analysis/EdgeFiles/<subj>_<grp>_edge.edge`（22×22 Fisher Z 矩阵）
+**输出**: `result/FC_EdgeStats/`
 
 | 输出 | 说明 |
 |------|------|
-| `SPM.mat` | SPM 设计矩阵 |
-| `spmT_0001.nii` | MDD > BD T 统计图 |
-| `spmT_0002.nii` | BD > MDD T 统计图 |
+| `edge_permutation.mat` | 完整结果（MATLAB） |
+| `edge_permutation_stats.csv` | 231 个边缘 × T, p_unc, p_FWE |
+
+**方法**: 逐边缘 t 检验 + 5000 次置换 + max-statistic 全矩阵 FWE 校正
 
 ---
 
-## Step 8 — BrainNet 出图
+## Step 9 — ReHo / fALFF ROI 置换检验
+
+**脚本**: `0_code/fMRI/a7_5_roi_permutation.m`
+**操作**: MATLAB Desktop F5（全自动，~30s）
+
+**输入**: `ReHo/<subj>_ReHo_s6.nii`, `fALFF/<subj>_fALFF_s6.nii`
+**输出**: `result/FC_ReHo_fALFF_ROIStats/`
+
+| 输出 | 说明 |
+|------|------|
+| `ReHo_permutation.mat` / `fALFF_permutation.mat` | 完整结果 |
+| `ReHo_roi_stats.csv` / `fALFF_roi_stats.csv` | 22 ROI × T, p_unc, p_FWE, 组均值 |
+
+**方法**: 22 种子 ROI 提取均值 + 逐 ROI t 检验 + 5000 置换 + max-statistic 校正
+
+---
+
+## Step 10 — BrainNet 出图
 
 出 4 张图：MDD_mean + BD_mean 各一张皮层图、一张球棍图。
 
@@ -213,19 +248,25 @@ Option → Save Config → 保存到 D:\MRI\result\BrainNet_cfg.mat
           ↓ 等跑完
 3. 打开 a2_batch_dartel_normalize.m → F5
           ↓ 等 ~3h
-4. 打开 a3_batch_fc_analysis.m → F5
+4. 打开 a3_5_batch_reho_falff.m → F5
+          ↓ 等 ~5min/被试
+5. 打开 a3_batch_fc_analysis.m → F5
           ↓ 等 ~10min
-5. 打开 a4_batch_coreg_fc_to_mni.m → F5
+6. 打开 a4_batch_coreg_fc_to_mni.m → F5
           ↓ 等 ~5min
-6. 打开 a5_extract_edge_matrix.m → F5
+7. 打开 a5_extract_edge_matrix.m → F5
           ↓ ~1min
-7. 打开 a6_organize_brainnet_files.m → F5
+8. 打开 a6_organize_brainnet_files.m → F5
           ↓ ~10s
-8. 打开 a7_run_group_comp.m → F5（弹窗点 Yes）
+9. 打开 a7_run_group_comp.m → F5（FC 置换检验）
           ↓
-9. 首次: BrainNet GUI 调参数 → Save Config
-   以后: 打开 a8_batch_brainnet_export.m → F5
+10. 打开 a7_5_reho_falff_stats.m → F5（ReHo/fALFF 置换检验）
+          ↓
+11. 首次: BrainNet GUI 调参数 → Save Config
+    以后: 打开 a8_batch_brainnet_export.m → F5
+          ↓
+12. 打开 a9_export_stats_results.m → F5（导出 Excel + 热图）
 ```
 
-**GUI 操作步骤**: Step 8（首次调参）
+**GUI 操作步骤**: Step 11（首次调参）
 **其余全自动**: 无需 GUI
