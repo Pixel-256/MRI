@@ -1,0 +1,9 @@
+result/
+data/
+Osprey/
+toolbox/
+test_Tao/
+30562/
+.claude/
+*.nii
+*.nii.gz
