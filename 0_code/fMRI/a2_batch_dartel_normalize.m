@@ -3,6 +3,7 @@
 % 在所有被试预处理完成后运行
 % 需要：分割结果（c1/c2*.nii）+ 头动校正后文件（r*.nii）
 
+addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));
 fMRI_path('add');
 
 %% 配置

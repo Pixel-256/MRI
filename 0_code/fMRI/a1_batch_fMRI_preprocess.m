@@ -29,6 +29,7 @@
 clc; clear; close all;
 
 % 加载 fMRI 工具包路径（SPM12 + DPABI）
+addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));
 fMRI_path('add');
 
 %% 配置
