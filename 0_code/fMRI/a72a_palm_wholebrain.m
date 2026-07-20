@@ -9,9 +9,9 @@ fMRI_path('add');
 palm_root = 'D:\MRI\toolbox\fMRI常用工具包\fMRI常用工具包\DPABI_V4.2_190919\StatisticalAnalysis';
 addpath(genpath(palm_root));
 
-result_root = 'D:\MRI\result\fMRI_preproc';
+result_root = 'D:\MRI\result\fMRI\intermediate\preproc';
 fc_root = fullfile(result_root, 'FC_Analysis');
-out_root = 'D:\MRI\result\FC_GroupStats_PALM';
+out_root = 'D:\MRI\result\fMRI\intermediate\FC_GroupStats_PALM';
 if exist(out_root, 'dir'); rmdir(out_root, 's'); end
 mkdir(out_root);
 

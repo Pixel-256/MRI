@@ -5,10 +5,10 @@
 addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));
 fMRI_path('add');
 
-result_root = 'D:\MRI\result\fMRI_preproc';
+result_root = 'D:\MRI\result\fMRI\intermediate\preproc';
 reho_root = fullfile(result_root, 'ReHo');
 falff_root = fullfile(result_root, 'fALFF');
-out_root = 'D:\MRI\result\FC_ReHo_fALFF_ROIStats';
+out_root = 'D:\MRI\result\fMRI\intermediate\FC_ReHo_fALFF_ROIStats';
 if ~exist(out_root, 'dir'); mkdir(out_root); end
 
 %% 种子坐标

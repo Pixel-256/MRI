@@ -5,12 +5,12 @@
 addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));
 fMRI_path('add');
 
-result_root = 'D:\MRI\result\fMRI_preproc';
+result_root = 'D:\MRI\result\fMRI\intermediate\preproc';
 fc_root = fullfile(result_root, 'FC_Analysis');
 mni_root = fullfile(result_root, 'FC_Analysis_MNI');
 node_dir = fullfile(fc_root, 'NodeFiles');
 edge_dir = fullfile(fc_root, 'EdgeFiles');
-out_root = 'D:\MRI\result\BrainNet_Data';
+out_root = 'D:\MRI\result\fMRI\intermediate\BrainNet_Data';
 
 if exist(out_root, 'dir'); rmdir(out_root, 's'); end
 

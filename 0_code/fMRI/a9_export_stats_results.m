@@ -5,11 +5,11 @@
 addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));
 fMRI_path('add');
 
-result_root = 'D:\MRI\result\fMRI_preproc';
+result_root = 'D:\MRI\result\fMRI\intermediate\preproc';
 edge_dir = fullfile(result_root, 'FC_Analysis', 'EdgeFiles');
-edge_stats_root = 'D:\MRI\result\FC_EdgeStats';
-roi_stats_root = 'D:\MRI\result\FC_ReHo_fALFF_ROIStats';
-out_root = 'D:\MRI\result\Stats_Export';
+edge_stats_root = 'D:\MRI\result\fMRI\intermediate\FC_EdgeStats';
+roi_stats_root = 'D:\MRI\result\fMRI\intermediate\FC_ReHo_fALFF_ROIStats';
+out_root = 'D:\MRI\result\fMRI\Stats';
 if ~exist(out_root, 'dir'); mkdir(out_root); end
 
 seed_names_sym = {'DLPFC_L','Thalamus_L','Amygdala_L','Insula_L','Hippocampus_L','OFC_L','Auditory_L','Caudate_L','NAcc_L',...

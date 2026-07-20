@@ -5,7 +5,7 @@
 addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));
 fMRI_path('add');
 
-result_root = 'D:\MRI\result\fMRI_preproc';
+result_root = 'D:\MRI\result\fMRI\intermediate\preproc';
 fc_root = fullfile(result_root, 'FC_Analysis');
 preproc_root = fullfile(result_root, 'preprocessed_v2');
 out_root = fullfile(result_root, 'FC_Analysis_MNI');

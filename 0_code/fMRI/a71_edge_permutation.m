@@ -6,9 +6,9 @@
 addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));
 fMRI_path('add');
 
-result_root = 'D:\MRI\result\fMRI_preproc';
+result_root = 'D:\MRI\result\fMRI\intermediate\preproc';
 edge_dir = fullfile(result_root, 'FC_Analysis', 'EdgeFiles');
-out_root = 'D:\MRI\result\FC_EdgeStats';
+out_root = 'D:\MRI\result\fMRI\intermediate\FC_EdgeStats';
 if ~exist(out_root, 'dir'); mkdir(out_root); end
 
 %% 被试列表（自动扫描 EdgeFiles）

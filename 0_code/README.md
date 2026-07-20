@@ -48,7 +48,7 @@ a8_batch_brainnet_export.m       ← BrainNet 出图
 
 | 路径 | 内容 |
 |------|------|
-| `result/fMRI_preproc/NIfTI/` | DICOM → NIfTI 原始数据 |
-| `result/fMRI_preproc/preprocessed_v2/` | 预处理 + DARTEL |
-| `result/fMRI_preproc/FC_Analysis/` | FC 图 (zFC) |
-| `result/fMRI_preproc/FC_Analysis_MNI/` | MNI 空间 FC 图 (wzFC) |
+| `result/fMRI/intermediate/preproc/NIfTI/` | DICOM → NIfTI 原始数据 |
+| `result/fMRI/intermediate/preproc/preprocessed_v2/` | 预处理 + DARTEL |
+| `result/fMRI/intermediate/preproc/FC_Analysis/` | FC 图 (zFC) |
+| `result/fMRI/intermediate/preproc/FC_Analysis_MNI/` | MNI 空间 FC 图 (wzFC) |

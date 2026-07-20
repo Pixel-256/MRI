@@ -5,7 +5,7 @@
 | 格式 | 位置 | 说明 |
 |------|------|------|
 | `.dcm` (DICOM) | `data/fMRI/<SubjectName>/<SeriesNum_SeriesName>/` | BOLD + T1 原始扫描 |
-| `.nii` | `result/fMRI_preproc/NIfTI/<subj>/<SeriesNum_SeriesName>/` | DICOM 转换后 |
+| `.nii` | `result/fMRI/intermediate/preproc/NIfTI/<subj>/<SeriesNum_SeriesName>/` | DICOM 转换后 |
 
 被试目录名格式：`<英文名>_<中文拼音>_P<患者号>_<序列号>`
 
@@ -51,7 +51,7 @@
 **操作**: MATLAB Desktop F5（全自动，~5min/被试）
 
 **输入**: `preprocessed_v2/<subj>/FinalOutput/wtemp_4d_dartel.nii`
-**输出**: `result/fMRI_preproc/ReHo/`, `result/fMRI_preproc/fALFF/`
+**输出**: `result/fMRI/intermediate/preproc/ReHo/`, `result/fMRI/intermediate/preproc/fALFF/`
 
 | 输出 | 说明 |
 |------|------|
@@ -68,7 +68,7 @@
 **操作**: MATLAB Desktop F5（全自动，新增种子点约 40s/个）
 
 **输入**: `wtemp_4d_dartel.nii`
-**输出**: `result/fMRI_preproc/FC_Analysis/`
+**输出**: `result/fMRI/intermediate/preproc/FC_Analysis/`
 
 | 输出文件 | 说明 |
 |---------|------|
@@ -93,7 +93,7 @@ Caudate_L/R  PCC          NAcc_L
 **操作**: MATLAB Desktop F5（全自动，~5min）
 
 **输入**: `FC_Analysis/<subj>/zFC_*.nii`
-**输出**: `result/fMRI_preproc/FC_Analysis_MNI/<subj>/wzFC_*.nii`
+**输出**: `result/fMRI/intermediate/preproc/FC_Analysis_MNI/<subj>/wzFC_*.nii`
 
 | 输出 | 说明 |
 |------|------|
@@ -123,7 +123,7 @@ Caudate_L/R  PCC          NAcc_L
 **操作**: MATLAB Desktop F5（全自动，~10s）
 
 **输入**: FC_Analysis_MNI + NodeFiles + EdgeFiles
-**输出**: `result/BrainNet_Data/`
+**输出**: `result/fMRI/intermediate/BrainNet_Data/`
 
 ```
 BrainNet_Data/
@@ -147,7 +147,7 @@ BrainNet_Data/
 **操作**: MATLAB Desktop F5（全自动，~30s）
 
 **输入**: `FC_Analysis/EdgeFiles/<subj>_<grp>_edge.edge`（22×22 Fisher Z 矩阵）
-**输出**: `result/FC_EdgeStats/`
+**输出**: `result/fMRI/intermediate/FC_EdgeStats/`
 
 | 输出 | 说明 |
 |------|------|
@@ -213,7 +213,7 @@ Option → Save Config → 保存到 D:\MRI\result\BrainNet_cfg.mat
 >> a8_batch_brainnet_export
 ```
 
-**输出**: `result/BrainNet_Figures/`
+**输出**: `result/fMRI/Figures/BrainNet/`
 
 | 文件 | 说明 |
 |------|------|
@@ -229,7 +229,7 @@ Option → Save Config → 保存到 D:\MRI\result\BrainNet_cfg.mat
 **操作**: MATLAB Desktop F5（全自动，~10s）
 
 **输入**: `FC_EdgeStats/edge_permutation_stats.csv`
-**输出**: `result/FC_EdgeStats/` 整理后的 CSV 表格
+**输出**: `result/fMRI/intermediate/FC_EdgeStats/` 整理后的 CSV 表格
 
 ---
 
@@ -241,7 +241,7 @@ Option → Save Config → 保存到 D:\MRI\result\BrainNet_cfg.mat
 **操作**: MATLAB Desktop F5（全自动，~30min/种子）
 
 **输入**: `FC_Analysis/<subj>/zFC_<seed>.nii`（全脑 FC 图）
-**输出**: `result/FC_GroupStats_PALM/<seed>/`
+**输出**: `result/fMRI/intermediate/FC_GroupStats_PALM/<seed>/`
 
 | 输出 | 说明 |
 |------|------|
@@ -258,7 +258,7 @@ Option → Save Config → 保存到 D:\MRI\result\BrainNet_cfg.mat
 **操作**: MATLAB Desktop F5（全自动，~30s）
 
 **输入**: `ReHo/<subj>_ReHo_s6.nii`, `fALFF/<subj>_fALFF_s6.nii`
-**输出**: `result/FC_ReHo_fALFF_ROIStats/`
+**输出**: `result/fMRI/intermediate/FC_ReHo_fALFF_ROIStats/`
 
 | 输出 | 说明 |
 |------|------|
@@ -276,7 +276,7 @@ Option → Save Config → 保存到 D:\MRI\result\BrainNet_cfg.mat
 
 首次需 GUI 调参（皮层图 cfg），步骤同 Pipeline 1 的 GUI 调参，但 Data file 选择 PALM 输出的统计图。
 
-**输出**: `result/BrainNet_Figures/`
+**输出**: `result/fMRI/Figures/BrainNet/`
 
 | 文件 | 说明 |
 |------|------|

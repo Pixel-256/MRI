@@ -1,0 +1,52 @@
+DPABI 预处理日志
+生成时间: 13-Jul-2026 22:07:39
+========================================
+
+
+被试 1/10: Cheng_Qin_Ting_P4304019_29211
+  NIfTI 文件数: 1196
+  DPARSF 处理开始
+  DPARSF 处理: 失败 - 无法将当前文件夹更改为 'D:\MRI\result\06_fMRI预处理\DPABI_preprocessed\DPARSF_Input\005_Ax_BOLD' (名称不存在或不是文件夹)。
+
+被试 2/10: Duan_Xiao_Ya_P4345088_31152
+  NIfTI 文件数: 600
+  DPARSF 处理开始
+  DPARSF 处理: 失败 - 无法将当前文件夹更改为 'D:\MRI\result\06_fMRI预处理\DPABI_preprocessed\DPARSF_Input\005_Ax_BOLD' (名称不存在或不是文件夹)。
+
+被试 3/10: Huang_Ji_P4312926_29631
+  NIfTI 文件数: 600
+  DPARSF 处理开始
+  DPARSF 处理: 失败 - 无法将当前文件夹更改为 'D:\MRI\result\06_fMRI预处理\DPABI_preprocessed\DPARSF_Input\005_Ax_BOLD' (名称不存在或不是文件夹)。
+
+被试 4/10: Huang_Zhang_Kai_P4315404_29748
+  NIfTI 文件数: 600
+  DPARSF 处理开始
+  DPARSF 处理: 失败 - 无法将当前文件夹更改为 'D:\MRI\result\06_fMRI预处理\DPABI_preprocessed\DPARSF_Input\005_Ax_BOLD' (名称不存在或不是文件夹)。
+
+被试 5/10: Jiang_Ming_Hao_P4353262_31518
+  NIfTI 文件数: 600
+  DPARSF 处理开始
+  DPARSF 处理: 失败 - 无法将当前文件夹更改为 'D:\MRI\result\06_fMRI预处理\DPABI_preprocessed\DPARSF_Input\004_Ax_BOLD' (名称不存在或不是文件夹)。
+
+被试 6/10: Li_Shi_Ying_P4341888_31039
+  NIfTI 文件数: 600
+  DPARSF 处理开始
+  DPARSF 处理: 失败 - 无法将当前文件夹更改为 'D:\MRI\result\06_fMRI预处理\DPABI_preprocessed\DPARSF_Input\011_Ax_BOLD' (名称不存在或不是文件夹)。
+
+被试 7/10: Qian_Jin_Hao_P4354519_31578
+  NIfTI 文件数: 600
+  DPARSF 处理开始
+  DPARSF 处理: 失败 - 无法将当前文件夹更改为 'D:\MRI\result\06_fMRI预处理\DPABI_preprocessed\DPARSF_Input\004_Ax_BOLD' (名称不存在或不是文件夹)。
+
+被试 8/10: Xiong_Yi_Qi_P4355644_31630
+  NIfTI 文件数: 600
+  DPARSF 处理开始
+  DPARSF 处理: 失败 - 无法将当前文件夹更改为 'D:\MRI\result\06_fMRI预处理\DPABI_preprocessed\DPARSF_Input\004_Ax_BOLD' (名称不存在或不是文件夹)。
+
+被试 9/10: Yu_Miao_Miao_P4339581_30907
+  NIfTI 文件数: 600
+  DPARSF 处理开始
+  DPARSF 处理: 失败 - 无法将当前文件夹更改为 'D:\MRI\result\06_fMRI预处理\DPABI_preprocessed\DPARSF_Input\011_Ax_BOLD' (名称不存在或不是文件夹)。
+
+被试 10/10: Zhang_Yan_P4314215_29685
+  NIfTI 文件数: 600
