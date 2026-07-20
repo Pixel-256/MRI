@@ -1,5 +1,5 @@
 %% a9_export_stats_results.m
-% 统计结果汇总 -> CSV + 热图 + 柱状图
+% 统计结果汇总 -> CSV + 连接矩阵热图
 %   输入: a71_edge_permutation + a72b_roi_permutation
 
 addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));
@@ -100,37 +100,6 @@ for m = {'ReHo', 'fALFF'}
     if exist(fs, 'file'); copyfile(fs, fullfile(out_root, [m{1} '_roi_stats.csv'])); end
 end
 fprintf('  统计表已拷贝\n');
-
-%% ====== PART D: ReHo / fALFF 柱状图 ======
-fprintf('\n===== ReHo/fALFF 柱状图 =====\n');
-for metric = {'ReHo', 'fALFF'}
-    m = metric{1};
-    fcsv = fullfile(roi_stats_root, [m '_roi_stats.csv']);
-    if ~exist(fcsv, 'file'); continue; end
-    T = readtable(fcsv);
-    rois = T.ROI;
-    mdd = T.MDD_mean;
-    bd  = T.BD_mean;
-    sig = T{:,4} < 0.05;  % 第 4 列 = p_FWE(max-stat)
-
-    figure('Position', [100 100 1000 500], 'Visible', 'off');
-    x = 1:length(rois);
-    bar(x-0.2, mdd, 0.35, 'FaceColor', [0.2 0.4 0.8]);
-    hold on; bar(x+0.2, bd, 0.35, 'FaceColor', [0.8 0.2 0.2]);
-    % 标显著
-    for i = 1:length(rois)
-        if sig(i)
-            plot(x(i), max(mdd(i),bd(i))+0.02, 'k*', 'MarkerSize', 8);
-        end
-    end
-    hold off;
-    set(gca, 'XTick', 1:length(rois), 'XTickLabel', rois, 'XTickLabelRotation', 45);
-    ylabel('Value'); title(sprintf('%s: MDD vs BD', m), 'FontSize', 12);
-    legend({'MDD','BD'}, 'Location', 'best');
-    print(gcf, fullfile(out_root, [m '_MDDvsBD_bar.png']), '-dpng', '-r200');
-    close(gcf);
-    fprintf('  %s_MDDvsBD_bar.png\n', m);
-end
 
 fprintf('\nDone! Output: %s\n', out_root);
 fMRI_path('remove');
