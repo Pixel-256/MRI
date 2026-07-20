@@ -65,13 +65,17 @@ for metric = {'ReHo', 'fALFF'}
     % 逐 ROI t 检验（跳过 NaN 被试）
     obs_t = zeros(n_roi, 1);
     obs_p = zeros(n_roi, 1);
+    obs_d = zeros(n_roi, 1);
     for r = 1:n_roi
         x1 = vals(r, grp==1); x2 = vals(r, grp==2);
         x1 = x1(isfinite(x1)); x2 = x2(isfinite(x2));
         if length(x1)>=2 && length(x2)>=2
             [h, p, ci, stats] = ttest2(x1, x2);
+            s1 = std(x1); s2 = std(x2);
+            pooled_sd = sqrt(((n1-1)*s1^2 + (n2-1)*s2^2) / (n1+n2-2));
             obs_t(r) = stats.tstat;
             obs_p(r) = p;
+            obs_d(r) = (mean(x1) - mean(x2)) / pooled_sd;
         end
     end
 
@@ -100,15 +104,15 @@ for metric = {'ReHo', 'fALFF'}
     end
 
     % 保存
-    save(fullfile(out_root, [m '_permutation.mat']), 'obs_t', 'obs_p', 'p_fwe', 'vals', ...
+    save(fullfile(out_root, [m '_permutation.mat']), 'obs_t', 'obs_p', 'obs_d', 'p_fwe', 'vals', ...
          'max_t_null', 'n1', 'n2', 'n_perm');
 
     fid = fopen(fullfile(out_root, [m '_roi_stats.csv']), 'w');
-    fprintf(fid, 'ROI,T_obs,p_uncorrected,p_FWE(max-stat),MDD_mean,BD_mean\n');
+    fprintf(fid, 'ROI,T_obs,p_uncorrected,p_FWE(max-stat),Cohen_d,MDD_mean,BD_mean\n');
     for r = 1:n_roi
         mdd_m = mean(vals(r, grp==1), 'omitnan');
         bd_m  = mean(vals(r, grp==2), 'omitnan');
-        fprintf(fid, '%s,%.6f,%.6f,%.6f,%.6f,%.6f\n', seed_names{r}, obs_t(r), obs_p(r), p_fwe(r), mdd_m, bd_m);
+        fprintf(fid, '%s,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f\n', seed_names{r}, obs_t(r), obs_p(r), p_fwe(r), obs_d(r), mdd_m, bd_m);
     end
     fclose(fid);
     fprintf('  %s 完成\n', m);

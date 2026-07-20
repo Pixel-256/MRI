@@ -111,7 +111,7 @@ for metric = {'ReHo', 'fALFF'}
     rois = T.ROI;
     mdd = T.MDD_mean;
     bd  = T.BD_mean;
-    sig = T.p_FWE_____max_stat_ < 0.05;
+    sig = T{:,4} < 0.05;  % 第 4 列 = p_FWE(max-stat)
 
     figure('Position', [100 100 1000 500], 'Visible', 'off');
     x = 1:length(rois);
