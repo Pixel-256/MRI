@@ -51,18 +51,22 @@ if n1 < 2 || n2 < 2; error('每組至少需要 2 个被试'); end
 mask_upper = triu(true(22), 1);
 n_edges = sum(mask_upper(:));
 
-% 逐边缘计算观测 t 值
+% 逐边缘计算观测 t 值 + Cohen's d
 obs_t = zeros(22);
 obs_p = zeros(22);
+obs_d = zeros(22);
 for i = 1:22
     for j = i+1:22
         x = squeeze(edge_all(i,j,:));
         x1 = x(subj_grp == 1);
         x2 = x(subj_grp == 2);
         [h, p, ci, stats] = ttest2(x1, x2);
-        obs_t(i,j) = stats.tstat;
-        obs_t(j,i) = stats.tstat;
+        m1 = mean(x1); m2 = mean(x2);
+        s1 = std(x1); s2 = std(x2);
+        pooled_sd = sqrt(((n1-1)*s1^2 + (n2-1)*s2^2) / (n1+n2-2));
+        obs_t(i,j) = stats.tstat; obs_t(j,i) = stats.tstat;
         obs_p(i,j) = p; obs_p(j,i) = p;
+        obs_d(i,j) = (m1 - m2) / pooled_sd; obs_d(j,i) = obs_d(i,j);
     end
 end
 
@@ -101,8 +105,8 @@ for i = 1:22
 end
 
 %% 保存结果
-save(fullfile(out_root, 'edge_permutation.mat'), 'obs_t', 'obs_p', 'p_fwe', 'max_t_null', ...
-     'subj_grp', 'n1', 'n2', 'n_perm');
+save(fullfile(out_root, 'edge_permutation.mat'), 'obs_t', 'obs_p', 'obs_d', 'p_fwe', 'max_t_null', ...
+     'subj_grp', 'n1', 'n2', 'n_perm', 'edge_all');
 
 % CSV
 seeds = {'DLPFC_L','DLPFC_R','ACC','sgACC','Thalamus_L','Thalamus_R',...
@@ -112,12 +116,16 @@ seeds = {'DLPFC_L','DLPFC_R','ACC','sgACC','Thalamus_L','Thalamus_R',...
          'PCC','NAcc_L'};
 
 fid = fopen(fullfile(out_root, 'edge_permutation_stats.csv'), 'w');
-fprintf(fid, 'Edge,T_obs,p_uncorrected,p_FWE(max-stat)\n');
+fprintf(fid, 'Edge,T_obs,p_uncorrected,p_FWE(max-stat),Cohen_d,MDD_mean,BD_mean\n');
 count = 0;
 for i = 1:22
     for j = i+1:22
         count = count + 1;
-        fprintf(fid, '%s-%s,%.6f,%.6f,%.6f\n', seeds{i}, seeds{j}, obs_t(i,j), obs_p(i,j), p_fwe(i,j));
+        x = squeeze(edge_all(i,j,:));
+        mdd_m = mean(x(subj_grp == 1));
+        bd_m  = mean(x(subj_grp == 2));
+        fprintf(fid, '%s-%s,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f\n', ...
+            seeds{i}, seeds{j}, obs_t(i,j), obs_p(i,j), p_fwe(i,j), obs_d(i,j), mdd_m, bd_m);
     end
 end
 fclose(fid);
