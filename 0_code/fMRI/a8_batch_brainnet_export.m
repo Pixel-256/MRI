@@ -28,38 +28,38 @@ for g = {'MDD_mean', 'BD_mean'}
     end
 end
 
-%% 连接矩阵热图
-edge_dir = 'D:\MRI\result\fMRI\intermediate\preproc\FC_Analysis\EdgeFiles';
-labels = {'DLPFC_L','DLPFC_R','rACC','sgACC','Thai_L','Thai_R',...
-          'Amyg_L','Amyg_R','Ins_L','Ins_R','Hipp_L','Hipp_R',...
-          'mPFC','OFC_L','OFC_R','Precun','Aud_L','Aud_R',...
-          'Cau_L','Cau_R','PCC','NAcc'};
-for g = {'MDD_mean', 'BD_mean'}
-    grp = g{1};
-    f = fullfile(edge_dir, [grp '_edge.edge']);
-    if ~exist(f, 'file'); continue; end
-    out = fullfile(out_dir, [grp '_connectivity_heatmap.png']);
-    if exist(out, 'file'); continue; end
-    Z = load(f);
-    figure('Position', [100 100 600 550], 'Visible', 'off');
-    imagesc(Z, [-0.5 0.5]);
-    colormap(cmap_bwr); colorbar;
-%     title([grp ' 功能连接矩阵'], 'FontSize', 14);
-    set(gca, 'XTick', 1:22, 'XTickLabel', labels, 'XTickLabelRotation', 45);
-    set(gca, 'YTick', 1:22, 'YTickLabel', labels);
-    set(gca, 'FontSize', 8);
-    % 网格线（暖灰，混合红色）
-    gray = [0.75 0.7 0.65];
-    hold on;
-    for k = 0.5:1:22.5
-        plot([k k], [0.5 22.5], 'Color', gray, 'LineWidth', 0.12);
-        plot([0.5 22.5], [k k], 'Color', gray, 'LineWidth', 0.12);
-    end
-    hold off;
-    daspect([1 1 1]);
-    print(gcf, out, '-dpng', '-r200');
-    close(gcf);
-    fprintf('  热图 %s\n', grp);
-end
-
-fprintf('\n输出: %s\n', out_dir);
+% %% 连接矩阵热图
+% edge_dir = 'D:\MRI\result\fMRI\intermediate\preproc\FC_Analysis\EdgeFiles';
+% labels = {'DLPFC_L','DLPFC_R','rACC','sgACC','Thai_L','Thai_R',...
+%           'Amyg_L','Amyg_R','Ins_L','Ins_R','Hipp_L','Hipp_R',...
+%           'mPFC','OFC_L','OFC_R','Precun','Aud_L','Aud_R',...
+%           'Cau_L','Cau_R','PCC','NAcc'};
+% for g = {'MDD_mean', 'BD_mean'}
+%     grp = g{1};
+%     f = fullfile(edge_dir, [grp '_edge.edge']);
+%     if ~exist(f, 'file'); continue; end
+%     out = fullfile(out_dir, [grp '_connectivity_heatmap.png']);
+%     if exist(out, 'file'); continue; end
+%     Z = load(f);
+%     figure('Position', [100 100 600 550], 'Visible', 'off');
+%     imagesc(Z, [-0.5 0.5]);
+%     colormap(cmap_bwr); colorbar;
+% %     title([grp ' 功能连接矩阵'], 'FontSize', 14);
+%     set(gca, 'XTick', 1:22, 'XTickLabel', labels, 'XTickLabelRotation', 45);
+%     set(gca, 'YTick', 1:22, 'YTickLabel', labels);
+%     set(gca, 'FontSize', 8);
+%     % 网格线（暖灰，混合红色）
+%     gray = [0.75 0.7 0.65];
+%     hold on;
+%     for k = 0.5:1:22.5
+%         plot([k k], [0.5 22.5], 'Color', gray, 'LineWidth', 0.12);
+%         plot([0.5 22.5], [k k], 'Color', gray, 'LineWidth', 0.12);
+%     end
+%     hold off;
+%     daspect([1 1 1]);
+%     print(gcf, out, '-dpng', '-r200');
+%     close(gcf);
+%     fprintf('  热图 %s\n', grp);
+% end
+% 
+% fprintf('\n输出: %s\n', out_dir);

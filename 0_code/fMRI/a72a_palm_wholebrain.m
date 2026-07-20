@@ -12,8 +12,7 @@ addpath(genpath(palm_root));
 result_root = 'D:\MRI\result\fMRI\intermediate\preproc';
 fc_root = fullfile(result_root, 'FC_Analysis');
 out_root = 'D:\MRI\result\fMRI\intermediate\FC_GroupStats_PALM';
-if exist(out_root, 'dir'); rmdir(out_root, 's'); end
-mkdir(out_root);
+if ~exist(out_root, 'dir'); mkdir(out_root); end
 
 %% 分组信息（2 MDD + 2 BD）
 subjects = {
@@ -68,6 +67,10 @@ fprintf('脑掩模: %s (%d 体素)\n', Vmask.fname, sum(brain_mask(:)));
 %% 逐种子点 PALM 置换检验
 for si = 1:length(seeds)
     seed = seeds{si};
+    % 跳过已有结果的种子
+    seed_done = fullfile(out_root, seed, 'MDD_vs_BD_vox_tstat.nii');
+    if exist(seed_done, 'file'); fprintf('  %s 已有结果，跳过\n', seed); continue; end
+
     fprintf('\n======== %s: MDD vs BD (PALM, TFCE, 5000 perm) ========\n', seed);
 
     % 收集所有被试的 zFC 文件

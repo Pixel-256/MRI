@@ -59,14 +59,14 @@ f_perm = fullfile(edge_stats_root, 'edge_permutation.mat');
 sig_edges = false(22);
 if exist(f_perm, 'file')
     load(f_perm, 'p_fwe');
+    p_fwe(eye(22) == 1) = 1;  % 对角线上自身比较不标
     sig_edges = p_fwe < 0.05;
 end
 sig_edges = sig_edges(sym_idx, sym_idx);
 Z_diff = Z_diff(sym_idx, sym_idx);
 
 figure('Position', [100 100 650 550], 'Visible', 'off');
-mr = max(abs(Z_diff(:))); if mr == 0; mr = 0.5; end
-imagesc(Z_diff, [-mr mr]); colormap(cmap_bwr); colorbar;
+imagesc(Z_diff, [-1 1]); colormap(cmap_bwr); colorbar;
 title('MDD - BD: FC difference (Fisher Z)', 'FontSize', 12);
 set(gca, 'XTick', 1:n_seeds, 'XTickLabel', seed_names_sym, 'XTickLabelRotation', 45);
 set(gca, 'YTick', 1:n_seeds, 'YTickLabel', seed_names_sym, 'FontSize', 8);
@@ -122,7 +122,8 @@ for metric = {'ReHo', 'fALFF'}
     end
     hold off;
     set(gca, 'XTick', 1:length(rois), 'XTickLabel', rois, 'XTickLabelRotation', 45);
-    ylabel('Value'); title(sprintf('%s: MDD vs BD', m), 'FontSize', 12);
+    try ax = gca; ax.XAxis.TickLength = [0 0]; catch; end  % 去掉横轴短横线，保留纵轴
+    box off; ylabel('Value'); title(sprintf('%s: MDD vs BD', m), 'FontSize', 12);
     legend({'MDD','BD'}, 'Location', 'best');
     print(gcf, fullfile(out_root, [m '_MDDvsBD_bar.png']), '-dpng', '-r200');
     close(gcf);
