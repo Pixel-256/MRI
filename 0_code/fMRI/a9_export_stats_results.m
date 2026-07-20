@@ -101,5 +101,33 @@ for m = {'ReHo', 'fALFF'}
 end
 fprintf('  统计表已拷贝\n');
 
+%% ====== PART D: ReHo / fALFF 柱状图（预览用；出版级做图推荐用 R: plot_stats.R）=====
+fprintf('\n===== ReHo/fALFF 柱状图 =====\n');
+for metric = {'ReHo', 'fALFF'}
+    m = metric{1};
+    fcsv = fullfile(roi_stats_root, [m '_roi_stats.csv']);
+    if ~exist(fcsv, 'file'); continue; end
+    T = readtable(fcsv);
+    rois = T.ROI;
+    mdd = T.MDD_mean;
+    bd  = T.BD_mean;
+    sig = T{:,4} < 0.05;  % 第 4 列 = p_FWE(max-stat)
+
+    figure('Position', [100 100 1000 500], 'Visible', 'off');
+    x = 1:length(rois);
+    bar(x-0.2, mdd, 0.35, 'FaceColor', [0.2 0.4 0.8]);
+    hold on; bar(x+0.2, bd, 0.35, 'FaceColor', [0.8 0.2 0.2]);
+    for i = 1:length(rois)
+        if sig(i); plot(x(i), max(mdd(i),bd(i))+0.02, 'k*', 'MarkerSize', 8); end
+    end
+    hold off;
+    set(gca, 'XTick', 1:length(rois), 'XTickLabel', rois, 'XTickLabelRotation', 45);
+    ylabel('Value'); title(sprintf('%s: MDD vs BD', m), 'FontSize', 12);
+    legend({'MDD','BD'}, 'Location', 'best');
+    print(gcf, fullfile(out_root, [m '_MDDvsBD_bar.png']), '-dpng', '-r200');
+    close(gcf);
+    fprintf('  %s_MDDvsBD_bar.png\n', m);
+end
+
 fprintf('\nDone! Output: %s\n', out_root);
 fMRI_path('remove');
