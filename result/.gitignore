@@ -1,0 +1,6 @@
+# result/.gitignore — 只跟踪最终输出，忽略中间结果
+/intermediate/
+/Stats_Export/
+/BrainNet_Figures/
+
+# .nii 已在根 .gitignore 中忽略
