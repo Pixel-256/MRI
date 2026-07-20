@@ -5,7 +5,7 @@
 library(ggplot2)
 library(dplyr)
 
-out_dir <- 'D:/MRI/result/Stats_Export'
+out_dir <- 'D:/MRI/result/fMRI/Stats'
 fig_dir <- out_dir  # 图片输出到同一目录
 
 # ====== 1. ReHo / fALFF 柱状图 ======

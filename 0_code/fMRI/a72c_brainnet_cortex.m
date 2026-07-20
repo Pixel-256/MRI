@@ -11,8 +11,8 @@
 brainnet_path = 'D:\MRI\toolbox\fMRI常用工具包\fMRI常用工具包\BrainNet';
 addpath(brainnet_path);
 
-stats_root = 'D:\MRI\result\FC_GroupStats_PALM';
-out_dir = 'D:\MRI\result\BrainNet_Figures';
+stats_root = 'D:\MRI\result\fMRI\intermediate\FC_GroupStats_PALM';
+out_dir = 'D:\MRI\result\fMRI\Figures\BrainNet';
 cfg_file = fullfile(out_dir, 'brainnet_cortex_cfg.mat');
 if ~exist(out_dir, 'dir'); mkdir(out_dir); end
 if ~exist(cfg_file, 'file')

@@ -1,0 +1,566 @@
+{
+  "Cheng_Qin_Ting_P4304019_29211": {
+    "type": "English (direct sequence dirs)",
+    "sequences": [
+      "004_Option",
+      "005_Ax_BOLD",
+      "006_BOLD_AP",
+      "007_BOLD_PA",
+      "008_Option",
+      "009_OAx_NODDI",
+      "010_OAx_NODDI_ph_invert",
+      "011_eASL_7delays",
+      "012_OCorT2FLAIRPROPELLER",
+      "013_Ax_BOLD",
+      "1100_NOTDIAGNOSTICRaweASL_7delays",
+      "1101_NOTDIAGNOSTICCBFeASL_7delays"
+    ]
+  },
+  "Jiang_Ming_Hao_P4353262_31518": {
+    "type": "English (direct sequence dirs)",
+    "sequences": [
+      "001_3Pl_Loc_GRE",
+      "002_3D_Sag_T1_BRAVO",
+      "003_3D_oAx_T1_BRAVO",
+      "004_Ax_BOLD",
+      "005_BOLD_AP",
+      "006_BOLD_PA"
+    ]
+  },
+  "Qian_Jin_Hao_P4354519_31578": {
+    "type": "English (direct sequence dirs)",
+    "sequences": [
+      "001_3Pl_Loc_GRE",
+      "002_3D_Sag_T1_BRAVO",
+      "003_3D_oAx_T1_BRAVO",
+      "004_Ax_BOLD",
+      "005_BOLD_AP",
+      "006_BOLD_PA",
+      "009_OAxT2Propeller",
+      "011_3D_Sag_T2_Cube"
+    ]
+  },
+  "Xiong_Yi_Qi_P4355644_31630": {
+    "type": "English (direct sequence dirs)",
+    "sequences": [
+      "001_3Pl_Loc_GRE",
+      "002_3D_Sag_T1_BRAVO",
+      "003_3D_oAx_T1_BRAVO",
+      "004_Ax_BOLD",
+      "005_BOLD_AP",
+      "006_BOLD_PA"
+    ]
+  },
+  "Yu_Miao_Miao_P4339581_30907": {
+    "type": "English (direct sequence dirs)",
+    "sequences": [
+      "001_3Pl_Loc_GRE",
+      "002_3D_Sag_T1_BRAVO",
+      "003_3D_oAx_T1_BRAVO",
+      "004_AMRSPNOTDIAGNOSTICGABA_PFC_L",
+      "005_AMRSPNOTDIAGNOSTICGABA_PFC_R",
+      "006_AMRSPNOTDIAGNOSTICGABA_Auc_L",
+      "007_AMRSPNOTDIAGNOSTICGABA_Auc_R",
+      "008_3D_Sag_T2_Cube",
+      "009_AMRSPNOTDIAGNOSTICGABA_Tha_L",
+      "010_AMRSPNOTDIAGNOSTICGABA_Tha_R",
+      "011_Ax_BOLD",
+      "012_BOLD_AP",
+      "013_BOLD_PA"
+    ]
+  },
+  "余淼淼weiwanc": {
+    "type": "CD/DVD structure (DICOMDIR)",
+    "sequences": [
+      {
+        "se": "SE0",
+        "description": "AMRSP: NOT DIAGNOSTIC: GABA_PFC_R",
+        "files": 1
+      },
+      {
+        "se": "SE1",
+        "description": "AMRSP: NOT DIAGNOSTIC: GABA_PFC_L",
+        "files": 1
+      },
+      {
+        "se": "SE10",
+        "description": "Ax_BOLD",
+        "files": 39600
+      },
+      {
+        "se": "SE11",
+        "description": "BOLD_AP",
+        "files": 462
+      },
+      {
+        "se": "SE12",
+        "description": "BOLD_PA",
+        "files": 462
+      },
+      {
+        "se": "SE2",
+        "description": "AMRSP: NOT DIAGNOSTIC: GABA_Tha_L",
+        "files": 1
+      },
+      {
+        "se": "SE3",
+        "description": "AMRSP: NOT DIAGNOSTIC: GABA_Tha_R",
+        "files": 1
+      },
+      {
+        "se": "SE4",
+        "description": "AMRSP: NOT DIAGNOSTIC: GABA_Auc_R",
+        "files": 1
+      },
+      {
+        "se": "SE5",
+        "description": "AMRSP: NOT DIAGNOSTIC: GABA_Auc_L",
+        "files": 1
+      },
+      {
+        "se": "SE6",
+        "description": "3-Pl_Loc_GRE",
+        "files": 5
+      },
+      {
+        "se": "SE7",
+        "description": "3D_Sag_T1_BRAVO",
+        "files": 160
+      },
+      {
+        "se": "SE8",
+        "description": "3D_oAx_T1_BRAVO",
+        "files": 160
+      },
+      {
+        "se": "SE9",
+        "description": "3D_Sag_T2_Cube",
+        "files": 160
+      }
+    ]
+  },
+  "徐默涵": {
+    "type": "Empty directory",
+    "sequences": []
+  },
+  "李诗颖": {
+    "type": "DICOM structure",
+    "sequences": [
+      {
+        "se": "SE0",
+        "description": "AMRSP: NOT DIAGNOSTIC: GABA_Auc_L",
+        "files": 1
+      },
+      {
+        "se": "SE1",
+        "description": "AMRSP: NOT DIAGNOSTIC: GABA_Auc_R",
+        "files": 1
+      },
+      {
+        "se": "SE10",
+        "description": "Ax_BOLD",
+        "files": 39600
+      },
+      {
+        "se": "SE11",
+        "description": "BOLD_AP",
+        "files": 462
+      },
+      {
+        "se": "SE12",
+        "description": "BOLD_PA",
+        "files": 462
+      },
+      {
+        "se": "SE2",
+        "description": "AMRSP: NOT DIAGNOSTIC: GABA_Tha_L",
+        "files": 1
+      },
+      {
+        "se": "SE3",
+        "description": "AMRSP: NOT DIAGNOSTIC: GABA_Tha_R",
+        "files": 1
+      },
+      {
+        "se": "SE4",
+        "description": "AMRSP: NOT DIAGNOSTIC: GABA_PFC_R",
+        "files": 1
+      },
+      {
+        "se": "SE5",
+        "description": "AMRSP: NOT DIAGNOSTIC: GABA_PFC_L",
+        "files": 1
+      },
+      {
+        "se": "SE6",
+        "description": "3-Pl_Loc_GRE",
+        "files": 5
+      },
+      {
+        "se": "SE7",
+        "description": "3D_Sag_T1_BRAVO",
+        "files": 34
+      }
+    ]
+  },
+  "段晓雅": {
+    "type": "DICOM structure",
+    "sequences": [
+      {
+        "se": "SE0",
+        "description": "AMRSP: NOT DIAGNOSTIC: GABA_Auc_L",
+        "files": 1
+      },
+      {
+        "se": "SE1",
+        "description": "AMRSP: NOT DIAGNOSTIC: GABA_Auc_R",
+        "files": 1
+      },
+      {
+        "se": "SE10",
+        "description": "Ax_BOLD",
+        "files": 39600
+      },
+      {
+        "se": "SE11",
+        "description": "BOLD_AP",
+        "files": 462
+      },
+      {
+        "se": "SE12",
+        "description": "BOLD_PA",
+        "files": 462
+      },
+      {
+        "se": "SE2",
+        "description": "AMRSP: NOT DIAGNOSTIC: GABA_Tha_L",
+        "files": 1
+      },
+      {
+        "se": "SE3",
+        "description": "AMRSP: NOT DIAGNOSTIC: GABA_PFC_R",
+        "files": 1
+      },
+      {
+        "se": "SE4",
+        "description": "AMRSP: NOT DIAGNOSTIC: GABA_Tha_R",
+        "files": 1
+      },
+      {
+        "se": "SE5",
+        "description": "AMRSP: NOT DIAGNOSTIC: GABA_PFC_L",
+        "files": 1
+      },
+      {
+        "se": "SE6",
+        "description": "3-Pl_Loc_GRE",
+        "files": 5
+      },
+      {
+        "se": "SE7",
+        "description": "3D_Sag_T1_BRAVO",
+        "files": 38
+      }
+    ]
+  },
+  "章琰": {
+    "type": "CD/DVD structure (DICOMDIR)",
+    "sequences": [
+      {
+        "se": "SE0",
+        "description": "NOT DIAGNOSTIC: (Raw) eASL_7delays",
+        "files": 270
+      },
+      {
+        "se": "SE1",
+        "description": "NOT DIAGNOSTIC: (CBF) eASL_7delays",
+        "files": 30
+      },
+      {
+        "se": "SE10",
+        "description": "---Option---",
+        "files": 5
+      },
+      {
+        "se": "SE11",
+        "description": "Ax_BOLD",
+        "files": 39600
+      },
+      {
+        "se": "SE12",
+        "description": "BOLD_AP",
+        "files": 462
+      },
+      {
+        "se": "SE13",
+        "description": "BOLD_PA",
+        "files": 462
+      },
+      {
+        "se": "SE14",
+        "description": "---Option---",
+        "files": 5
+      },
+      {
+        "se": "SE15",
+        "description": "OAx_NODDI",
+        "files": 5460
+      },
+      {
+        "se": "SE16",
+        "description": "OAx_NODDI_ph_invert",
+        "files": 420
+      },
+      {
+        "se": "SE17",
+        "description": "eASL_7delays",
+        "files": 300
+      },
+      {
+        "se": "SE18",
+        "description": "OCor T2 FLAIR PROPELLER",
+        "files": 22
+      },
+      {
+        "se": "SE2",
+        "description": "NOT DIAGNOSTIC: (color CBF) eASL_7delays",
+        "files": 30
+      },
+      {
+        "se": "SE3",
+        "description": "NOT DIAGNOSTIC: (Transit corrected CBF) eASL_7delays",
+        "files": 30
+      },
+      {
+        "se": "SE4",
+        "description": "NOT DIAGNOSTIC: (color Transit corrected CBF) eASL_7delays",
+        "files": 30
+      },
+      {
+        "se": "SE5",
+        "description": "NOT DIAGNOSTIC: (Transit delay) eASL_7delays",
+        "files": 30
+      },
+      {
+        "se": "SE6",
+        "description": "NOT DIAGNOSTIC: (color Transit delay) eASL_7delays",
+        "files": 30
+      },
+      {
+        "se": "SE7",
+        "description": "3-Pl_Loc_GRE",
+        "files": 5
+      },
+      {
+        "se": "SE8",
+        "description": "3D_Sag_T1_BRAVO",
+        "files": 160
+      },
+      {
+        "se": "SE9",
+        "description": "3D_Sag_T2_Cube",
+        "files": 160
+      }
+    ]
+  },
+  "黄吉": {
+    "type": "CD/DVD structure (DICOMDIR)",
+    "sequences": [
+      {
+        "se": "SE0",
+        "description": "NOT DIAGNOSTIC: (Raw) eASL_7delays",
+        "files": 270
+      },
+      {
+        "se": "SE1",
+        "description": "NOT DIAGNOSTIC: (CBF) eASL_7delays",
+        "files": 30
+      },
+      {
+        "se": "SE10",
+        "description": "---Option---",
+        "files": 5
+      },
+      {
+        "se": "SE11",
+        "description": "Ax_BOLD",
+        "files": 39600
+      },
+      {
+        "se": "SE12",
+        "description": "BOLD_AP",
+        "files": 462
+      },
+      {
+        "se": "SE13",
+        "description": "BOLD_PA",
+        "files": 462
+      },
+      {
+        "se": "SE14",
+        "description": "---Option---",
+        "files": 5
+      },
+      {
+        "se": "SE15",
+        "description": "OAx_NODDI",
+        "files": 5460
+      },
+      {
+        "se": "SE16",
+        "description": "OAx_NODDI_ph_invert",
+        "files": 420
+      },
+      {
+        "se": "SE17",
+        "description": "eASL_7delays",
+        "files": 300
+      },
+      {
+        "se": "SE18",
+        "description": "OCor T2 FLAIR PROPELLER",
+        "files": 22
+      },
+      {
+        "se": "SE2",
+        "description": "NOT DIAGNOSTIC: (color CBF) eASL_7delays",
+        "files": 30
+      },
+      {
+        "se": "SE3",
+        "description": "NOT DIAGNOSTIC: (Transit corrected CBF) eASL_7delays",
+        "files": 30
+      },
+      {
+        "se": "SE4",
+        "description": "NOT DIAGNOSTIC: (color Transit corrected CBF) eASL_7delays",
+        "files": 30
+      },
+      {
+        "se": "SE5",
+        "description": "NOT DIAGNOSTIC: (Transit delay) eASL_7delays",
+        "files": 30
+      },
+      {
+        "se": "SE6",
+        "description": "NOT DIAGNOSTIC: (color Transit delay) eASL_7delays",
+        "files": 30
+      },
+      {
+        "se": "SE7",
+        "description": "3-Pl_Loc_GRE",
+        "files": 5
+      },
+      {
+        "se": "SE8",
+        "description": "3D_Sag_T1_BRAVO",
+        "files": 160
+      },
+      {
+        "se": "SE9",
+        "description": "3D_Sag_T2_Cube",
+        "files": 160
+      }
+    ]
+  },
+  "黄章凯": {
+    "type": "CD/DVD structure (DICOMDIR)",
+    "sequences": [
+      {
+        "se": "SE0",
+        "description": "NOT DIAGNOSTIC: (Raw) eASL_7delays",
+        "files": 270
+      },
+      {
+        "se": "SE1",
+        "description": "NOT DIAGNOSTIC: (CBF) eASL_7delays",
+        "files": 30
+      },
+      {
+        "se": "SE10",
+        "description": "---Option---",
+        "files": 5
+      },
+      {
+        "se": "SE11",
+        "description": "Ax_BOLD",
+        "files": 39600
+      },
+      {
+        "se": "SE12",
+        "description": "BOLD_AP",
+        "files": 462
+      },
+      {
+        "se": "SE13",
+        "description": "BOLD_PA",
+        "files": 462
+      },
+      {
+        "se": "SE14",
+        "description": "---Option---",
+        "files": 5
+      },
+      {
+        "se": "SE15",
+        "description": "OAx_NODDI",
+        "files": 5460
+      },
+      {
+        "se": "SE16",
+        "description": "OAx_NODDI_ph_invert",
+        "files": 420
+      },
+      {
+        "se": "SE17",
+        "description": "eASL_7delays",
+        "files": 300
+      },
+      {
+        "se": "SE18",
+        "description": "OCor T2 FLAIR PROPELLER",
+        "files": 22
+      },
+      {
+        "se": "SE2",
+        "description": "NOT DIAGNOSTIC: (color CBF) eASL_7delays",
+        "files": 30
+      },
+      {
+        "se": "SE3",
+        "description": "NOT DIAGNOSTIC: (Transit corrected CBF) eASL_7delays",
+        "files": 30
+      },
+      {
+        "se": "SE4",
+        "description": "NOT DIAGNOSTIC: (color Transit corrected CBF) eASL_7delays",
+        "files": 30
+      },
+      {
+        "se": "SE5",
+        "description": "NOT DIAGNOSTIC: (Transit delay) eASL_7delays",
+        "files": 30
+      },
+      {
+        "se": "SE6",
+        "description": "NOT DIAGNOSTIC: (color Transit delay) eASL_7delays",
+        "files": 30
+      },
+      {
+        "se": "SE7",
+        "description": "3-Pl_Loc_GRE",
+        "files": 5
+      },
+      {
+        "se": "SE8",
+        "description": "3D_Sag_T1_BRAVO",
+        "files": 160
+      },
+      {
+        "se": "SE9",
+        "description": "3D_Sag_T2_Cube",
+        "files": 160
+      }
+    ]
+  }
+}
