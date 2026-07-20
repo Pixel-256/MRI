@@ -21,7 +21,7 @@ subjects = {
     'Zhang_Yan_P4314215_29685'
 };
 
-seeds = {'DLPFC_L','DLPFC_R','ACC','sgACC','Thalamus_L','Thalamus_R',...
+seeds = {'DLPFC_L','DLPFC_R','rACC','sgACC','Thalamus_L','Thalamus_R',...
          'Amygdala_L','Amygdala_R','Insula_L','Insula_R',...
          'Hippocampus_L','Hippocampus_R','mPFC','OFC_L','OFC_R',...
          'Precuneus','Auditory_L','Auditory_R','Caudate_L','Caudate_R',...
@@ -52,7 +52,7 @@ for s = 1:length(subjects)
     seed_coords = struct();
     seed_coords(1).name = 'DLPFC_L';    seed_coords(1).coord = [-42 34 28];
     seed_coords(2).name = 'DLPFC_R';    seed_coords(2).coord = [42 34 28];
-    seed_coords(3).name = 'ACC';        seed_coords(3).coord = [0 36 16];
+    seed_coords(3).name = 'rACC';        seed_coords(3).coord = [0 36 16];
     seed_coords(4).name = 'sgACC';      seed_coords(4).coord = [0 30 -10];
     seed_coords(5).name = 'Thalamus_L'; seed_coords(5).coord = [-14 -18 8];
     seed_coords(6).name = 'Thalamus_R'; seed_coords(6).coord = [14 -18 8];

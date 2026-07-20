@@ -79,7 +79,7 @@
 
 **22 个种子点**:
 ```
-DLPFC_L/R    ACC          sgACC        Thalamus_L/R
+DLPFC_L/R    rACC         sgACC        Thalamus_L/R
 Amygdala_L/R Insula_L/R   Hippocampus_L/R
 mPFC         OFC_L/R      Precuneus    Auditory_L/R
 Caudate_L/R  PCC          NAcc_L

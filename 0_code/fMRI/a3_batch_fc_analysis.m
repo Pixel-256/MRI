@@ -27,7 +27,7 @@ seeds = struct();
 seeds(1).name = 'DLPFC_L';    seeds(1).coord = [-42 34 28];  seeds(1).r = 6;
 seeds(2).name = 'DLPFC_R';    seeds(2).coord = [42 34 28];   seeds(2).r = 6;
 % 前扣带回
-seeds(3).name = 'ACC';        seeds(3).coord = [0 36 16];    seeds(3).r = 6;
+seeds(3).name = 'rACC';       seeds(3).coord = [0 36 16];    seeds(3).r = 6;
 seeds(4).name = 'sgACC';      seeds(4).coord = [0 30 -10];   seeds(4).r = 6;
 % 丘脑
 seeds(5).name = 'Thalamus_L'; seeds(5).coord = [-14 -18 8];  seeds(5).r = 6;
