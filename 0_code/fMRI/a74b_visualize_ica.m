@@ -6,6 +6,8 @@
 
 fMRI_path('add');
 spm('defaults','FMRI');
+addpath('D:\MRI\toolbox\fMRI常用工具包\fMRI常用工具包\BrainNet');
+addpath(fullfile('D:\MRI\toolbox\fMRI常用工具包\fMRI常用工具包\BrainNet','BrainNet_spm12_files'));
 
 ica_root  = 'D:\MRI\result\fMRI\intermediate\ICA';
 fig_out   = 'D:\MRI\result\fMRI\ICA\Figures';
@@ -37,8 +39,15 @@ for p = 1:3
     d(1:n_comp+1:end) = 0;  % 对角线置 0（自相关无意义）
     figure('Position',[100 100 650 550],'Visible','off');
     imagesc(d, [-clim clim]); colormap(bwr()); colorbar;
-    title(titles{p},'FontSize',12); axis square;
+    title(titles{p},'FontSize',12); axis square; hold on;
     xlabel('Component'); ylabel('Component');
+    % 网格灰线
+    gray = [0.7 0.7 0.7];
+    for k = 0.5:1:n_comp
+        plot([k k], [0.5 n_comp+0.5], 'Color', gray, 'LineWidth', 0.15);
+        plot([0.5 n_comp+0.5], [k k], 'Color', gray, 'LineWidth', 0.15);
+    end; hold off;
+    set(gca, 'TickLength', [0 0]);
     print(gcf, fullfile(fig_out, [fnames{p} '.png']), '-dpng', '-r200');
     close(gcf);
     fprintf('  %s.png\n', fnames{p});
@@ -89,32 +98,37 @@ print(gcf, fullfile(fig_out, 'FNC_diff_bar.png'), '-dpng', '-r200');
 close(gcf);
 fprintf('  FNC_diff_bar.png\n');
 
-%% ====== 3. 成分空间图（ axial 切片） ======
-fprintf('===== 3. 成分空间图 =====\n');
+%% ====== 3. 成分空间图（BrainNet 皮层渲染） ======
+fprintf('===== 3. 成分 BrainNet 皮层渲染 =====\n');
 % 选择 DMN 候选成分（低频功率最高的 3 个）
 [~, rank_lf] = sort(lf_ratio, 'descend');
-show_comps = rank_lf(1:min(6, n_comp));
+show_comps = rank_lf(1:min(3, n_comp));
 
-% 确定切片范围（z 方向）
-n_slices = 8;
-z_step = floor(size(comp_3d, 3) / (n_slices + 1));
-z_slices = z_step:z_step:size(comp_3d, 3)-z_step;
-
-for ci = 1:length(show_comps)
-    c = show_comps(ci);
-    figure('Position',[100 100 1200 400],'Visible','off');
-    for zi = 1:length(z_slices)
-        subplot(2, ceil(length(z_slices)/2), zi);
-        slice = comp_3d(:,:,z_slices(zi),c)';
-        % 翻转上下
-        slice = flipud(slice);
-        imagesc(slice, [-3 3]); colormap(bwr()); axis off; axis equal;
-        title(sprintf('z=%d', z_slices(zi)), 'FontSize', 8);
+surf = fullfile('D:\MRI\toolbox\fMRI常用工具包\fMRI常用工具包\BrainNet','Data','SurfTemplate','BrainMesh_ICBM152.nv');
+cfg_file = fullfile('D:\MRI\result\fMRI\FC\Figures','brainnet_cortex_cfg.mat');
+if ~exist(cfg_file, 'file')
+    fprintf('  ⚠ BrainNet cfg 不存在，请先在 FC GUI 中保存: %s\n', cfg_file);
+else
+    % 用 agg 成分图获取 NIfTI header
+    ref_nii = fullfile(ica_root, 'MDD_BD_ICA_agg__component_ica_.nii');
+    Vref = spm_vol([ref_nii, ',1']);
+    tmp_nii = fullfile(ica_root, '_tmp_comp.nii');
+    for ci = 1:length(show_comps)
+        c = show_comps(ci);
+        Vout = Vref;
+        Vout.fname = tmp_nii;
+        Vout.dt = [16 0];
+        spm_write_vol(Vout, comp_3d(:,:,:,c));
+        out = fullfile(fig_out, sprintf('ICA_cortex_%s.png', comp_label{c}));
+        try
+            BrainNet_MapCfg(surf, tmp_nii, cfg_file, out);
+            fprintf('  %s\n', out);
+        catch ME
+            fprintf('  渲染失败 IC%d: %s\n', c, ME.message);
+        end
+        delete(tmp_nii);
     end
-    sgtitle(sprintf('Component %s (LF_ratio=%.3f)', comp_label{c}, lf_ratio(c)), 'FontSize', 12);
-    print(gcf, fullfile(fig_out, sprintf('ICA_comp_%s_axial.png', comp_label{c})), '-dpng', '-r200');
-    close(gcf);
-    fprintf('  ICA_comp_%s_axial.png\n', comp_label{c});
+    clear tmp_nii Vref Vout;
 end
 
 %% ====== 4. 成分频谱图 ======
