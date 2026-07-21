@@ -33,12 +33,12 @@ titles   = {'MDD FNC (Fisher Z)', 'BD FNC (Fisher Z)', 'MDD - BD FNC'};
 fnames   = {'FNC_heatmap_MDD', 'FNC_heatmap_BD', 'FNC_heatmap_Diff'};
 
 for p = 1:3
+    d = datasets{p};
+    d(1:n_comp+1:end) = 0;  % 对角线置 0（自相关无意义）
     figure('Position',[100 100 650 550],'Visible','off');
-    imagesc(datasets{p}, [-clim clim]); colormap(bwr()); colorbar;
-    title(titles{p},'FontSize',12); axis square; hold on;
+    imagesc(d, [-clim clim]); colormap(bwr()); colorbar;
+    title(titles{p},'FontSize',12); axis square;
     xlabel('Component'); ylabel('Component');
-    % 对角线置白
-    plot(1:n_comp, 1:n_comp, 'w.', 'MarkerSize', 8);
     print(gcf, fullfile(fig_out, [fnames{p} '.png']), '-dpng', '-r200');
     close(gcf);
     fprintf('  %s.png\n', fnames{p});
@@ -147,6 +147,7 @@ fprintf('===== 5. FNC 网络模块热图 =====\n');
 % 按低频功率排序成分（高 LF → DMN-like，低 LF → noise）
 [~, sort_idx] = sort(lf_ratio, 'descend');
 fnc_sorted = fnc_diff(sort_idx, sort_idx);
+fnc_sorted(1:n_comp+1:end) = 0;  % 对角线置 0
 
 figure('Position',[100 100 650 550],'Visible','off');
 imagesc(fnc_sorted, [-0.5 0.5]); colormap(bwr()); colorbar;
