@@ -2,7 +2,7 @@
 % 全脑球棍图 — MDD_mean + BD_mean
 %
 % 首次：BrainNet GUI → Load Surface+Node+Edge → 调参数 → Save Config
-%   cfg 保存到 D:\MRI\result\fMRI\Figures\BrainNet\brainnet_cfg.mat
+%   cfg 保存到 D:\MRI\result\fMRI\FC\Figures\brainnet_cfg.mat
 % 然后即可批处理
 
 brainnet_path = 'D:\MRI\toolbox\fMRI常用工具包\fMRI常用工具包\BrainNet';
@@ -10,7 +10,7 @@ addpath(brainnet_path);
 addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));  % cmap_bwr
 
 brainnet_data = 'D:\MRI\result\fMRI\intermediate\BrainNet_Data';
-out_dir = 'D:\MRI\result\fMRI\Figures\BrainNet';
+out_dir = 'D:\MRI\result\fMRI\FC\Figures';
 cfg_file = fullfile(out_dir, 'brainnet_cfg.mat');
 if ~exist(out_dir, 'dir'); mkdir(out_dir); end
 if ~exist(cfg_file, 'file'); error('请先 GUI 调参数：BrainNet → Save Config'); end
