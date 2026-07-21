@@ -103,10 +103,10 @@ x = [1 2];
 bar(x, [mean(mdd_ne), mean(bd_ne)], 0.5, 'FaceColor', 'flat', ...
     'EdgeColor', 'k', 'LineWidth', 1);
 hold on;
-for i = 1:2
-    plot(1+randn*0.05, mdd_ne(i), 'o', 'Color', clr(1,:), 'MarkerSize', 6);
-    plot(2+randn*0.05, bd_ne(i), 'o', 'Color', clr(2,:), 'MarkerSize', 6);
-end
+% for i = 1:2
+%     plot(1+randn*0.05, mdd_ne(i), 'o', 'Color', clr(1,:), 'MarkerSize', 6);
+%     plot(2+randn*0.05, bd_ne(i), 'o', 'Color', clr(2,:), 'MarkerSize', 6);
+% end
 errorbar(x, [mean(mdd_ne), mean(bd_ne)], [std(mdd_ne)/sqrt(2), std(bd_ne)/sqrt(2)], ...
     'k', 'LineStyle', 'none', 'LineWidth', 1);
 if p_ne < 0.05

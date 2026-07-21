@@ -165,7 +165,12 @@ b = bar(da,'FaceColor','flat','BarWidth',1,'EdgeColor',[0.2 0.2 0.2],'LineWidth'
 h_s = bar(nan,nan,'FaceColor',[0.5 0.2 0.8]); h_m = bar(nan,nan,'FaceColor',[0.2 0.4 0.8]); h_b = bar(nan,nan,'FaceColor',[0.8 0.2 0.2]);
 legend([h_s h_m h_b],{'Shared Hub','MDD-specific','BD-specific'},'Location','best');
 delete([h_s h_m h_b]);
-for i = 1:nh; text(i,da(i)*1.03,as{si(i)},'Rotation',90,'FontSize',6,'Color','k','HorizontalAlignment','center','VerticalAlignment','bottom'); end
+% Top 20 柱体正上方标名称（竖置）
+n_label = min(20, 90);
+for i = 1:n_label
+    text(i, da(i)*1.03, as{si(i)}, 'Rotation', 90, 'FontSize', 6, ...
+        'Color', 'k', 'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom');
+end
 xlim([0.5 90.5]); ylabel('Degree Centrality (AUC)'); box off;
 set(gca,'TickLength',[0 0]);  % 去掉刻度短横线
 title(sprintf('Hub Overlap (top %d%% DC): %d shared, %d MDD-only, %d BD-only',10,length(shared),length(om),length(ob)),'FontSize',11);
