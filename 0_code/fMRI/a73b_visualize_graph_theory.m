@@ -75,56 +75,54 @@ for f = 1:6
     fprintf('  Sparsity_%s.png\n', gf{f});
 end
 
-%% ====== 2. 节点 -log10(p) 柱状图（拆分为 4 张独立图）=====
-fprintf('===== 2. 节点 -log10(p) 柱状图 =====\n');
+%% ====== 2. 节点 T 值柱状图（拆分为 4 张独立图）=====
+% 注：4 被试下 p_FWE 全 ≈1，改用 T 值展示组间差异方向
+fprintf('===== 2. 节点 T 值柱状图 =====\n');
 fn = {'C_i','Ne_i','Eloc_i','DC_i'};
 fl = {'Clustering(C_i)','NodalEfficiency(Ne)','LocalEfficiency(Eloc_i)','DegreeCentrality(DC_i)'};
 ft = {'Clustering (C_i)','Nodal Efficiency (Ne)','Local Efficiency (Eloc_i)','Degree Centrality (DC_i)'};
-% 先算所有指标的 lp，统一 y 轴
-all_lp = zeros(90,4); all_sig = false(90,4);
 Tp = readtable(fullfile(gt_root,'GraphTheory_nodal_stats.csv'),'VariableNamingRule','preserve');
-for fi = 1:4
-    idx = strcmp(Tp.Metric, fl{fi});
-    p_fwe = Tp.('p_FWE(max-stat)')(idx);
-    p_fwe(isnan(p_fwe)) = 1;
-    all_lp(:,fi) = -log10(max(p_fwe,1e-15));
-    all_sig(:,fi) = p_fwe < 0.05;
-end
-ymax = max(all_lp(:)) * 1.5;
-if ymax < 2; ymax = 2; end  % 4 被试 p_FWE 全为 1 → -log10(p)=0，需保底纵轴
-thr = -log10(0.05);
 
 for fi = 1:4
-    lp = all_lp(:,fi); sig = all_sig(:,fi);
+    idx = strcmp(Tp.Metric, fl{fi});
+    t_vals = Tp.T_obs(idx);
+    % t 值范围对称色轴
+    t_max = max(abs(t_vals)) * 1.3;
+    if t_max < 1; t_max = 2; end
+
     figure('Position',[100 100 900 500],'Visible','off');
-    bar(lp,'FaceColor',[0.6 0.6 0.6],'BarWidth',1,'EdgeColor',[0.2 0.2 0.2],'LineWidth',0.6,'FaceAlpha',0.35); hold on;
-    if any(sig)
-        lr = lp; lr(~sig) = NaN;
-        b2 = bar(lr,'FaceColor',[0.88 0.10 0.10],'BarWidth',1,'EdgeColor',[0.2 0.2 0.2],'LineWidth',0.6,'FaceAlpha',1);
-        % 显著节点上标星号
-        for r = find(sig)'
-            text(r, lp(r)*1.15, '*', 'FontSize', 10, 'Color', 'k', ...
-                'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom');
+    % 按 t 值着色
+    colors = zeros(90,3);
+    for r = 1:90
+        if t_vals(r) > 0
+            colors(r,:) = [0.8 0.2 0.2] * min(abs(t_vals(r))/t_max*2, 1);  % 红 = MDD > BD
+        else
+            colors(r,:) = [0.2 0.4 0.8] * min(abs(t_vals(r))/t_max*2, 1);  % 蓝 = MDD < BD
         end
     end
-    yline(thr,'--','p=0.05','Color',[0.3 0.3 0.3],'LineWidth',0.8,'LabelHorizontalAlignment','left');
-    xlim([0.5 90.5]); ylim([0 ymax]); ylabel('-10log_{10}(p_{FWE})'); title(ft{fi},'FontSize',12);
+    b = bar(t_vals, 'FaceColor', 'flat', 'BarWidth', 1, 'EdgeColor', [0.2 0.2 0.2], 'LineWidth', 0.3);
+    b.CData = colors; hold on;
+    % 参考线: t_crit ≈ 4.303 (df=2, alpha=0.05 双尾)
+    yline(4.303, '--', 'p=0.05 (unc)', 'Color', [0.5 0.5 0.5], 'LineWidth', 0.8, 'LabelHorizontalAlignment', 'left');
+    yline(-4.303, '--', 'Color', [0.5 0.5 0.5], 'LineWidth', 0.8);
+    xlim([0.5 90.5]); ylim([-t_max t_max]);
+    ylabel('T-value (MDD vs BD)'); title(ft{fi},'FontSize',12);
     box off; set(gca,'TickLength',[0 0]);
+    % 底部模块色条
     yl = get(gca,'YLim');
     for mi = 1:7
         xl = mod_b(mi)+0.5; xr = mod_b(mi+1)+0.5;
-        patch([xl xr xr xl],[yl(1) yl(1) yl(2)*0.02 yl(2)*0.02],mod_c(mi,:),'EdgeColor','none','FaceAlpha',0.25);
+        patch([xl xr xr xl],[yl(1) yl(1) yl(1)+yl(2)*0.03 yl(1)+yl(2)*0.03],mod_c(mi,:),'EdgeColor','none','FaceAlpha',0.35);
     end
-    if any(sig)
-        si = find(sig);
-        for ri = 1:length(si)
-            r = si(ri);
-            text(r, lp(r)*1.08, an{r}, 'Rotation', 45, 'FontSize', 6, ...
-                'Color', 'k', 'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom');
-        end
+    % 超过阈值节点标标签
+    sig_idx = find(abs(t_vals) > 4.303);
+    for ri = 1:length(sig_idx)
+        r = sig_idx(ri);
+        text(r, t_vals(r)*1.08, as{r}, 'Rotation', 45, 'FontSize', 6, ...
+            'Color', 'k', 'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom');
     end
-    print(gcf,fullfile(fig_dir,['NodalLogp_' fn{fi} '.png']),'-dpng','-r200'); close(gcf);
-    fprintf('  NodalLogp_%s.png\n', fn{fi});
+    print(gcf,fullfile(fig_dir,['NodalT_' fn{fi} '.png']),'-dpng','-r200'); close(gcf);
+    fprintf('  NodalT_%s.png\n', fn{fi});
 end
 
 %% ====== 3. Hub 重叠图 ======
