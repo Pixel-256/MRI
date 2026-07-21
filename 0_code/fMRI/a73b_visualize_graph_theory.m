@@ -127,6 +127,16 @@ for fi = 1:4
             'EdgeColor', 'none', 'FaceAlpha', 0.3);
     end
 
+    % Top 20 柱体正上方标名称
+    [~, top_idx] = sort(lp, 'descend');
+    top20 = top_idx(1:min(20, length(top_idx)));
+    for r = top20'
+        if lp(r) > 0.1  % 避免标接近零的柱
+            text(r, lp(r)*1.05, as{r}, 'FontSize', 6, ...
+                'Color', 'k', 'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom');
+        end
+    end
+
     print(gcf, fullfile(fig_dir, ['NodalLogp_' fn{fi} '.png']), '-dpng', '-r200');
     close(gcf);
     fprintf('  NodalLogp_%s.png\n', fn{fi});

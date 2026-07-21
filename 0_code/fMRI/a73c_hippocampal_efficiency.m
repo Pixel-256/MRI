@@ -10,8 +10,8 @@
 fMRI_path('add');
 
 gt_root = 'D:\MRI\result\fMRI\intermediate\FC_GraphTheory';
-stats_out = 'D:\MRI\result\fMRI\GraphTheory\Stats';
-fig_out   = 'D:\MRI\result\fMRI\GraphTheory\Figures';
+stats_out = 'D:\MRI\result\fMRI\GraphTheory\Hippocampal';
+fig_out   = 'D:\MRI\result\fMRI\GraphTheory\Hippocampal';
 if ~exist(stats_out, 'dir'); mkdir(stats_out); end
 
 load(fullfile(gt_root, 'GraphMetrics.mat'), 'nodal_auc', 'nodal_metrics', 'sparsity_range', 'valid_subj', 'global_metrics');

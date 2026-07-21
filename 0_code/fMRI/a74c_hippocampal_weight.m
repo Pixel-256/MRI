@@ -13,8 +13,8 @@ fMRI_path('add');
 spm('defaults','FMRI');
 
 ica_root    = 'D:\MRI\result\fMRI\intermediate\ICA';
-stats_out   = 'D:\MRI\result\fMRI\ICA\Stats';
-fig_out     = 'D:\MRI\result\fMRI\ICA\Figures';
+stats_out   = 'D:\MRI\result\fMRI\ICA\Hippocampal';
+fig_out     = 'D:\MRI\result\fMRI\ICA\Hippocampal';
 fc_root     = 'D:\MRI\result\fMRI\intermediate\preproc\FC_Analysis';
 gt_root     = 'D:\MRI\result\fMRI\intermediate\FC_GraphTheory';
 

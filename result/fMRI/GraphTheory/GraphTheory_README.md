@@ -194,6 +194,11 @@ result/fMRI/GraphTheory/
 │   ├── Hub_overlap.png                          ← Hub 重叠图
 │   ├── FC_ModularHeatmap_{MDD,BD,Diff}.png      ← 3 张模块热图
 │   └── BrainNet_sig_{DC,Ne}_{MDD,BD}.png        ← BrainNet 球棍图
+├── Hippocampal/                                  ← 海马子分析
+│   ├── Sparsity_Hippocampal_Ne.png               ← 海马节点效率稀疏度曲线
+│   ├── Hippocampal_Ne_AUC.png                    ← 海马 Ne AUC 柱状图
+│   ├── Hippocampal_nodal_efficiency.csv          ← 各被试原始值
+│   └── Hippocampal_nodal_stats.csv               ← t 检验 + Cohen's d
 ├── Stats/
 │   ├── GraphTheory_global_stats.csv              ← 全局指标统计
 │   ├── GraphTheory_nodal_stats.csv               ← 节点指标统计

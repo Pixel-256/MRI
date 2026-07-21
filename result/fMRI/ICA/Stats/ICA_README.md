@@ -312,20 +312,14 @@ DMN_score = |DMN_corr| + 0.3 × LF_ratio
 | `FNC_heatmap_MDD.png`            | 热图  | MDD 组平均 FNC 矩阵（Fisher Z）   |
 | `FNC_heatmap_BD.png`             | 热图  | BD 组平均 FNC 矩阵（Fisher Z）    |
 | `FNC_heatmap_Diff.png`           | 热图  | MDD − BD 差异 FNC 矩阵         |
-| `FNC_diff_bar.png`               | 柱状图 | Top 20 连接差异（按              |
+| `FNC_diff_bar.png`               | 柱状图 | Top 20 连接差异                |
 | `FNC_sorted_heatmap.png`         | 热图  | 按低频功率排序的 FNC 差异矩阵          |
-| `ICA_comp_IC01_axial.png`        | 空间图 | IC01 轴位切片（LF=43.36%）       |
-| `ICA_comp_IC15_DMN_axial.png`    | 空间图 | IC15 DMN 候选轴位切片（LF=47.08%） |
-| `ICA_comp_IC25_axial.png`        | 空间图 | IC25 轴位切片（LF=43.66%）       |
-| `ICA_comp_IC26_DMN_axial.png`    | 空间图 | IC26 DMN 候选轴位切片（LF=47.31%） |
-| `ICA_comp_IC28_axial.png`        | 空间图 | IC28 轴位切片（LF=44.87%）       |
-| `ICA_comp_IC29_DMN_axial.png`    | 空间图 | IC29 DMN 候选轴位切片（LF=47.17%） |
-| `ICA_comp_IC01_spectrum.png`     | 频谱图 | IC01 功率谱密度                 |
-| `ICA_comp_IC15_DMN_spectrum.png` | 频谱图 | IC15 功率谱密度                 |
-| `ICA_comp_IC25_spectrum.png`     | 频谱图 | IC25 功率谱密度                 |
-| `ICA_comp_IC26_DMN_spectrum.png` | 频谱图 | IC26 功率谱密度                 |
-| `ICA_comp_IC28_spectrum.png`     | 频谱图 | IC28 功率谱密度                 |
-| `ICA_comp_IC29_DMN_spectrum.png` | 频谱图 | IC29 功率谱密度                 |
+| `ICA_cortex_IC15_DMN.png`        | 皮层图 | IC15 DMN 候选成分 BrainNet 皮层渲染 |
+| `ICA_cortex_IC26_DMN.png`        | 皮层图 | IC26 DMN 候选成分 BrainNet 皮层渲染 |
+| `ICA_cortex_IC29_DMN.png`        | 皮层图 | IC29 DMN 候选成分 BrainNet 皮层渲染 |
+| `ICA_comp_IC26_DMN_spectrum.png` | 频谱图 | IC26 DMN 候选功率谱密度            |
+| `ICA_comp_IC29_DMN_spectrum.png` | 频谱图 | IC29 DMN 候选功率谱密度            |
+| `ICA_comp_IC15_DMN_spectrum.png` | 频谱图 | IC15 DMN 候选功率谱密度            |
 
 ### 8.2 统计文件（`result/fMRI/ICA/Stats/`）
 
@@ -337,7 +331,15 @@ DMN_score = |DMN_corr| + 0.3 × LF_ratio
 | `ICA_component_mapping.csv` | CSV      | 成分编号、自动标签、DMN 模板相关值、低频功率比                     |
 | `ICA_README.md`             | Markdown | 本文档                                           |
 
-### 8.3 中间数据（`result/fMRI/intermediate/ICA/`）
+### 8.3 海马子分析（`result/fMRI/ICA/Hippocampal/`）
+
+| 文件                               | 说明                         |
+| -------------------------------- | -------------------------- |
+| `Hippocampal_DMN_weight.png`     | 海马在 DMN 成分中 Z 权重柱状图（MDD vs BD） |
+| `ICA_hippocampal_DMN_weight.csv` | 各被试海马-DMN Z 权重原始值           |
+| `ICA_hippocampal_DMN_stats.csv`  | 左右海马 t 检验 + Cohen's d       |
+
+### 8.4 中间数据（`result/fMRI/intermediate/ICA/`）
 
 | 文件                                          | 格式     | 说明                             |
 | ------------------------------------------- | ------ | ------------------------------ |
@@ -352,7 +354,7 @@ DMN_score = |DMN_corr| + 0.3 × LF_ratio
 | `MDD_BD_ICA_batch_config.m`                 | MATLAB | GIFT 批处理配置文件                   |
 | MDD_BD_ICA_*.nii                            | NIfTI  | GIFT 运行过程中生成的其他文件              |
 
-### 8.4 分析脚本（`0_code/fMRI/`）
+### 8.5 分析脚本（`0_code/fMRI/`）
 
 | 文件                            | 说明                                |
 | ----------------------------- | --------------------------------- |

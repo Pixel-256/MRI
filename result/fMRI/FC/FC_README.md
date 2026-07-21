@@ -67,6 +67,12 @@ H₀: 该边缘的连接强度在 MDD 与 BD 之间无差异
 - 星号 `*` 标记未校正 p < 0.05 的边缘
 - 色轴 [-1, 1]（Fisher Z）
 
+**海马子分析** (`FC/Hippocampal/`):
+- 海马种子点与 mPFC 的功能连接，MDD vs BD 组间 t 检验 + Cohen's d
+- `Hippocampal_mPFC_FC.png` — 柱状图（含个体散点）
+- `Hippocampal_mPFC_FC.csv` — 各被试原始 Fisher Z 值
+- `Hippocampal_mPFC_stats.csv` — t 检验统计量 + 效应量
+
 **CSV 输出**:
 - `FC/Stats/FC_edge_permutation_stats.csv` — 231 个边缘的完整统计
 - `FC/Stats/FC_MDDvsBD_diff.csv` — 差异矩阵
@@ -148,6 +154,10 @@ result/fMRI/FC/
 │   ├── MDD_mean_connectivity_heatmap.png ← 连接矩阵热图
 │   ├── BD_mean_connectivity_heatmap.png  ← 连接矩阵热图
 │   ├── FC_MDDvsBD_diff.png            ← 差异热图
+├── Hippocampal/                   ← 海马子分析
+│   ├── Hippocampal_mPFC_FC.png    ← 海马-mPFC 连接柱状图
+│   ├── Hippocampal_mPFC_FC.csv    ← 各被试原始值
+│   └── Hippocampal_mPFC_stats.csv ← t 检验 + Cohen's d
 │   ├── brainnet_cfg.mat               ← 球棍图配置 (边阈 0.3)
 │   ├── brainnet_cortex_cfg.mat        ← 皮层图配置 (T 阈 3.1)
 │   └── cortex_*.png                   ← 22+ 种子点皮层 T 图
