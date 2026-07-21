@@ -1,5 +1,29 @@
 # fMRI 操作手册
 
+## 目录结构
+
+```
+result/fMRI/
+├── FC/                          ← 种子点 FC 分析结果
+│   ├── Figures/                 ← 球棍图 + 皮层图 + cfg
+│   └── Stats/                   ← CSV + README
+├── GraphTheory/                 ← AAL-90 图论分析结果
+│   ├── Figures/                 ← 13 张图
+│   └── Stats/                   ← CSV + README
+├── ICA/                         ← 组 ICA + FNC 分析结果
+│   ├── Figures/                 ← 成分图 + FNC 热图
+│   └── Stats/                   ← CSV + README
+├── intermediate/                ← 所有中间数据（不纳入 git）
+│   ├── FC_GraphTheory/          ← GraphMetrics.mat 等
+│   ├── FC_EdgeStats/            ← 边缘置换检验
+│   ├── FC_GroupStats_PALM/      ← PALM + TFCE
+│   ├── FC_ReHo_fALFF_ROIStats/  ← ReHo/fALFF 统计
+│   ├── ICA/                     ← GIFT 组 ICA 中间文件
+│   └── preproc/                 ← 预处理全部文件
+├── MRS/                         ← MRS 分析结果
+└── fMRI_Phase_Summary.md
+```
+
 ## 原始数据
 
 | 格式 | 位置 | 说明 |
@@ -139,7 +163,43 @@ BrainNet_Data/
 
 ---
 
-## Pipeline 1 — Seed-based FC Edge Analysis
+## Pipeline 3 — AAL-90 图论网络分析
+
+### Step 8 — a73a: 图论指标计算 + 统计
+
+**脚本**: `0_code/fMRI/a73a_graph_theory_aal90.m`
+**操作**: MATLAB Desktop F5（全自动，含 ROI 提取，约 10min）
+
+**输入**: `FC_Analysis/<subj>/resampled_3mm.nii`
+**输出**: `result/fMRI/intermediate/FC_GraphTheory/`
+
+| 输出 | 说明 |
+|------|------|
+| `GraphTheory_global_stats.csv` | 6 个全局指标 × MDD/BD 组间比较 |
+| `GraphTheory_nodal_stats.csv` | 90 个节点 × 4 指标 × T/p_FWE/Cohen's d |
+| `GraphMetrics.mat` | 完整指标（供 a73b 出图） |
+
+**方法**: AAL-90 图谱提取时间序列 → 90×90 Pearson 相关 → BCT 图论指标（18 个稀疏度 5%-40%）→ AUC 整合 → 组间 t 检验 + 5000 置换 max-stat FWE 校正
+
+---
+
+### Step 9 — a73b: 图论可视化
+
+**脚本**: `0_code/fMRI/a73b_visualize_graph_theory.m`
+**操作**: MATLAB Desktop F5（全自动，~1min）
+
+**输入**: a73a 输出的 GraphMetrics.mat + CorrelationMatrices.mat
+**输出**: `FC_GraphTheory/Figures/`
+
+| 图 | 说明 | 文件 |
+|----|------|------|
+| 稀疏度曲线 | 6 个指标 × 稀疏度趋势 MDD vs BD | `Sparsity_{C,L,Eg,Eloc,DC,sigma}.png` |
+| -log₁₀(p) 柱状图 | 90 节点 × 4 指标，p_FWE 标显著 | `NodalLogp_{C_i,Ne_i,Eloc_i,DC_i}.png` |
+| Hub 重叠 | Top 10% DC 节点，shared/specific 着色 | `Hub_overlap.png` |
+| 模块热图 | 按 7 解剖模块排序，Fisher Z | `FC_ModularHeatmap_{MDD,BD,Diff}.png` |
+| BrainNet | 仅显著节点 + top 40% 边 | `BrainNet_sig_{DC,Ne}_{MDD,BD}.png` |
+
+**详细解读**: `result/fMRI/GraphTheory/Stats/GraphTheory_README.md`
 
 ### Step 8 — a71_edge_permutation: FC edge 置换检验
 
@@ -213,13 +273,17 @@ Option → Save Config → 保存到 D:\MRI\result\BrainNet_cfg.mat
 >> a8_batch_brainnet_export
 ```
 
-**输出**: `result/fMRI/Figures/BrainNet/`
+**输出**: `result/fMRI/FC/Figures/`
 
 | 文件 | 说明 |
 |------|------|
-| `MDD_mean_network.png` | MDD 组全脑球棍图 |
-| `BD_mean_network.png` | BD 组全脑球棍图 |
-| ...以及其他热图 | |
+| `MDD/BD_mean_network.png` | 全脑球棍图 |
+| `MDD/BD_mean_connectivity_heatmap.png` | 连接矩阵热图 |
+| `brainnet_cfg.mat` | 球棍图配置（边阈值 0.15） |
+| `cortex_*.png` | 全脑皮层图 |
+| `brainnet_cortex_cfg.mat` | 皮层图配置（T 阈值 2.3） |
+
+**详细解读**: `result/fMRI/FC/Stats/README.md`
 
 ---
 
@@ -276,12 +340,11 @@ Option → Save Config → 保存到 D:\MRI\result\BrainNet_cfg.mat
 
 首次需 GUI 调参（皮层图 cfg），步骤同 Pipeline 1 的 GUI 调参，但 Data file 选择 PALM 输出的统计图。
 
-**输出**: `result/fMRI/Figures/BrainNet/`
+**输出**: `result/fMRI/FC/Figures/`
 
 | 文件 | 说明 |
 |------|------|
-| `MDD_mean_cortex.png` | MDD 组全脑皮层图 |
-| `BD_mean_cortex.png` | BD 组全脑皮层图 |
+| `cortex_<seed>_MDDvsBD.png` | 各种子点全脑皮层 T 图 |
 
 ---
 
@@ -326,7 +389,27 @@ Option → Save Config → 保存到 D:\MRI\result\BrainNet_cfg.mat
           ↓
 11. 首次: BrainNet GUI 调参数（皮层图 cfg）
     以后: 打开 a72c_brainnet_cortex.m → F5
+
+── Pipeline 3: AAL-90 Graph Theory Analysis ──
+
+9.  打开 a73a_graph_theory_aal90.m → F5（~10min，含 ROI 提取 + 图论计算）
+          ↓
+10. 打开 a73b_visualize_graph_theory.m → F5（~1min，出图）
+          ↓
+11. 首次: BrainNet GUI 加载 AAL90_sig 文件调参
+    以后: a73b 全自动出图（含 BrainNet）
 ```
 
-**GUI 操作步骤**: 两条 Pipeline 的 Step 10 各需首次调参
+**GUI 操作步骤**: 每条 Pipeline 首次需 GUI 调参保存 cfg
 **其余全自动**: 无需 GUI
+
+── Pipeline 4: 组 ICA 分析（GIFT）──
+
+9.  打开 a74_ica_analysis.m → F5（~2min，GIFT 组 ICA + FNC 分析）
+          ↓
+10. 打开 a74b_visualize_ica.m → F5（~30s，出图）
+
+**详细结果解读**:
+- `result/fMRI/FC/Stats/README.md` — FC 分析方法 + 图表解读
+- `result/fMRI/GraphTheory/Stats/GraphTheory_README.md` — 图论原理 + 各图解读
+- `result/fMRI/ICA/Stats/ICA_README.md` — ICA + FNC 方法 + 各图解读
