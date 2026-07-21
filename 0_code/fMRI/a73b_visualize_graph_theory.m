@@ -169,7 +169,7 @@ delete([h_s h_m h_b]);
 n_label = min(20, 90);
 for i = 1:n_label
     text(i, da(i)*0.88, as{si(i)}, 'Rotation', 90, 'FontSize', 6, ...
-        'Color', 'w', 'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom');
+        'Color', 'k', 'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom');
 end
 xlim([0.5 90.5]); ylabel('Degree Centrality (AUC)'); box off;
 set(gca,'TickLength',[0 0]);  % 去掉刻度短横线
