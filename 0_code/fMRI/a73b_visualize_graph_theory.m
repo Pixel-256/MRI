@@ -95,39 +95,24 @@ ymax = max(all_lp(:)) * 1.5;
 if ymax < 2; ymax = 2; end
 thr = -log10(0.05);
 
-clr_pos = [0.82 0.18 0.14];  % 红 = MDD > BD
-clr_neg = [0.18 0.36 0.72];  % 蓝 = MDD < BD
+clr_pos = [0.82 0.18 0.14];  % 红 = 显著
+clr_gray = [0.6 0.6 0.6];    % 灰 = 不显著
 
 for fi = 1:4
     idx = strcmp(Tp.Metric, fl{fi});
     pv = Tp.p_uncorrected(idx);
     pv(isnan(pv)) = 1; pv = min(max(pv, 1e-6), 1);
     lp = -log10(pv);
-    t_vals = Tp.T_obs(idx);
+    sig = lp > thr & isfinite(lp);
 
-    % 按 t 值方向着色
-    bar_colors = repmat([0.6 0.6 0.6], 90, 1);
-    for r = 1:90
-        if t_vals(r) > 0 && lp(r) > 0.3  % 正 t 且非零 p → MDD>BD
-            bar_colors(r,:) = clr_pos;
-        elseif t_vals(r) < 0 && lp(r) > 0.3  % 负 t → MDD<BD
-            bar_colors(r,:) = clr_neg;
-        elseif lp(r) > 0.3
-            bar_colors(r,:) = [0.6 0.6 0.6];  % 灰色
-        end
-    end
+    % 着色：显著=红，不显著=灰
+    bar_colors = repmat(clr_gray, 90, 1);
+    bar_colors(sig, :) = repmat(clr_pos, sum(sig), 1);
 
     figure('Position',[100 100 900 500],'Visible','off');
     b = bar(lp, 'FaceColor', 'flat', 'BarWidth', 1, ...
         'EdgeColor', [0.2 0.2 0.2], 'LineWidth', 0.5);
     b.CData = bar_colors; hold on;
-
-    sig = lp > thr;
-    % 显著柱上标星号
-    for r = find(sig)'
-        text(r, lp(r)*1.08, '*', 'FontSize', 11, 'Color', 'k', ...
-            'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom');
-    end
 
     yline(thr, '--', 'p=0.05', 'Color', [0.3 0.3 0.3], 'LineWidth', 0.8, ...
         'LabelHorizontalAlignment', 'left');
@@ -140,12 +125,6 @@ for fi = 1:4
         xl = mod_b(mi)+0.5; xr = mod_b(mi+1)+0.5;
         patch([xl xr xr xl], [0 0 ymax*0.025 ymax*0.025], mod_c(mi,:), ...
             'EdgeColor', 'none', 'FaceAlpha', 0.3);
-    end
-
-    % 显著节点标签
-    for r = find(sig)'
-        text(r, lp(r)*1.15, as{r}, 'Rotation', 45, 'FontSize', 6, ...
-            'Color', 'k', 'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom');
     end
 
     print(gcf, fullfile(fig_dir, ['NodalLogp_' fn{fi} '.png']), '-dpng', '-r200');
