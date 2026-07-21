@@ -6,13 +6,14 @@
 % 输出: FC_GraphTheory/Figures/
 
 addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));
-addpath('D:\MRI\toolbox\fMRI常用工具包\BCT');
-addpath('D:\MRI\toolbox\fMRI常用工具包\fMRI常用工具包\BrainNet');
+proj = project_root();
+addpath(fullfile(proj, 'toolbox', 'fMRI常用工具包', 'BCT'));
+addpath(fullfile(proj, 'toolbox', 'fMRI常用工具包', 'fMRI常用工具包', 'BrainNet'));
 fMRI_path('add');
 
-gt_root = 'D:\MRI\result\fMRI\intermediate\FC_GraphTheory';
-fig_dir = 'D:\MRI\result\fMRI\GraphTheory\Figures';
-out_dir = 'D:\MRI\result\fMRI\GraphTheory\Stats';
+gt_root = fullfile(proj, 'result', 'fMRI', 'intermediate', 'FC_GraphTheory');
+fig_dir = fullfile(proj, 'result', 'fMRI', 'GraphTheory', 'Figures');
+out_dir = fullfile(proj, 'result', 'fMRI', 'GraphTheory', 'Stats');
 if ~exist(fig_dir, 'dir'); mkdir(fig_dir); end
 if ~exist(out_dir, 'dir'); mkdir(out_dir); end
 
@@ -163,13 +164,17 @@ figure('Position',[100 100 1200 500],'Visible','off');
 b = bar(da,'FaceColor','flat','BarWidth',1,'EdgeColor',[0.2 0.2 0.2],'LineWidth',0.3); b.CData = bc; hold on;
 % 图例
 h_s = bar(nan,nan,'FaceColor',[0.5 0.2 0.8]); h_m = bar(nan,nan,'FaceColor',[0.2 0.4 0.8]); h_b = bar(nan,nan,'FaceColor',[0.8 0.2 0.2]);
-legend([h_s h_m h_b],{'Shared Hub','MDD-specific','BD-specific'},'Location','best');
+lgd = legend([h_s h_m h_b],{'Shared Hub','MDD-specific','BD-specific'},'Location','best');
+lgd.Box = 'off'; lgd.Color = 'none';
 delete([h_s h_m h_b]);
-% Top 20 柱体内部靠近上极标名称（竖置）
+% Top 20 柱体内部靠近上极标名称（竖置，显式坐标定位）
 n_label = min(20, 90);
 for i = 1:n_label
-    text(i, da(i)*0.88, as{si(i)}, 'Rotation', 90, 'FontSize', 6, ...
-        'Color', 'k', 'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom');
+    cx = i;                     % 柱体中心 x（bar 默认整数索引）
+    cy = da(i) * 0.90;          % 柱体 88% 高度
+    text('Position', [cx, cy, 0], 'String', as{si(i)}, ...
+        'Rotation', 90, 'FontSize', 6, 'Color', 'k', ...
+        'HorizontalAlignment', 'center', 'VerticalAlignment', 'middle');
 end
 xlim([0.5 90.5]); ylabel('Degree Centrality (AUC)'); box off;
 set(gca,'TickLength',[0 0]);  % 去掉刻度短横线
@@ -229,7 +234,8 @@ if length(sig_idx) < 2
     fprintf('  ⚠ 显著节点太少，跳过 BrainNet 渲染\n');
 else
     % AAL-90 坐标
-    fid = fopen('D:\MRI\toolbox\fMRI常用工具包\fMRI常用工具包\BrainNet\Data\ExampleFiles\AAL90\Node_AAL90.node','r');
+    fid = fopen(fullfile(proj, 'toolbox', 'fMRI常用工具包', 'fMRI常用工具包', ...
+                         'BrainNet', 'Data', 'ExampleFiles', 'AAL90', 'Node_AAL90.node'), 'r');
     fgetl(fid); coords = zeros(90,3);
     for i = 1:90; C = textscan(fgetl(fid),'%f%f%f%f%f%s'); coords(i,:)=[C{1} C{2} C{3}]; end
     fclose(fid);
@@ -283,7 +289,8 @@ else
         fprintf('    调好视角 → Save Config → %s\n', cfg_file);
         fprintf('    然后重新运行 a73b 即可出图\n');
     else
-        surf = 'D:\MRI\toolbox\fMRI常用工具包\fMRI常用工具包\BrainNet\Data\SurfTemplate\BrainMesh_ICBM152.nv';
+        surf = fullfile(proj, 'toolbox', 'fMRI常用工具包', 'fMRI常用工具包', ...
+                         'BrainNet', 'Data', 'SurfTemplate', 'BrainMesh_ICBM152.nv');
         for v = 1:2
             if v==1; nid='DC'; else; nid='Ne'; end
             nf = fullfile(bn_dir,['AAL90_sig_' nid '.node']);

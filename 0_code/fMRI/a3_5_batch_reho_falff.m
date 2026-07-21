@@ -6,7 +6,8 @@
 addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));
 fMRI_path('add');
 
-result_root = 'D:\MRI\result\fMRI\intermediate\preproc';
+proj = project_root();
+result_root = fullfile(proj, 'result', 'fMRI', 'intermediate', 'preproc');
 fc_root = fullfile(result_root, 'FC_Analysis');
 reho_root = fullfile(result_root, 'ReHo');
 falff_root = fullfile(result_root, 'fALFF');

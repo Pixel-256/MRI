@@ -4,11 +4,12 @@
 % 输入: a5 产出的 EdgeFiles/<subj>_<grp>_edge.edge
 
 addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));
+proj = project_root();
 fMRI_path('add');
 
-result_root = 'D:\MRI\result\fMRI\intermediate\preproc';
+result_root = fullfile(proj, 'result', 'fMRI', 'intermediate', 'preproc');
 edge_dir = fullfile(result_root, 'FC_Analysis', 'EdgeFiles');
-out_root = 'D:\MRI\result\fMRI\intermediate\FC_EdgeStats';
+out_root = fullfile(proj, 'result', 'fMRI', 'intermediate', 'FC_EdgeStats');
 if ~exist(out_root, 'dir'); mkdir(out_root); end
 
 %% 被试列表（自动扫描 EdgeFiles）

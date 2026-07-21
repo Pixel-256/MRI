@@ -8,7 +8,8 @@
 clc; clear; close all;
 
 % NIfTI 数据根目录
-result_root = 'D:\MRI\result\fMRI\intermediate\preproc';
+proj = project_root();
+result_root = fullfile(proj, 'result', 'fMRI', 'intermediate', 'preproc');
 nifti_root = fullfile(result_root, 'NIfTI');
 
 % 目标 BOLD 文件数量

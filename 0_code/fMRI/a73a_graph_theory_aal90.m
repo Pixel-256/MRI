@@ -12,35 +12,33 @@
 %   FC_GraphTheory/GraphMetrics.mat              — 元数据（供 a73b 出图）
 
 addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));
+proj = project_root();
 fMRI_path('add');
 
 %% ====== 路径设置 ======
-result_root = 'D:\MRI\result\fMRI\intermediate\preproc';
+result_root = fullfile(proj, 'result', 'fMRI', 'intermediate', 'preproc');
 preproc_v2  = fullfile(result_root, 'preprocessed_v2');
 fc_dir      = fullfile(result_root, 'FC_Analysis');
-out_root    = 'D:\MRI\result\fMRI\intermediate\FC_GraphTheory';
+out_root    = fullfile(proj, 'result', 'fMRI', 'intermediate', 'FC_GraphTheory');
 fig_dir     = fullfile(out_root, 'Figures');
 if ~exist(out_root, 'dir'); mkdir(out_root); end
 if ~exist(fig_dir,  'dir'); mkdir(fig_dir);  end
 
 % BCT
-addpath('D:\MRI\toolbox\fMRI常用工具包\BCT');
+addpath(fullfile(proj, 'toolbox', 'fMRI常用工具包', 'BCT'));
 
 % DPABI 子函数
-dpabi_sub = 'D:\MRI\toolbox\fMRI常用工具包\fMRI常用工具包\DPABI_V4.2_190919\DPARSF\Subfunctions';
+dpabi_sub = fullfile(proj, 'toolbox', 'fMRI常用工具包', 'fMRI常用工具包', ...
+                     'DPABI_V4.2_190919', 'DPARSF', 'Subfunctions');
 addpath(genpath(dpabi_sub));
 
 % AAL 图谱
-aal_file = 'D:\MRI\toolbox\fMRI常用工具包\fMRI常用工具包\DPABI_V4.2_190919\Templates\AAL_61x73x61_YCG.nii';
+aal_file = fullfile(proj, 'toolbox', 'fMRI常用工具包', 'fMRI常用工具包', ...
+                    'DPABI_V4.2_190919', 'Templates', 'AAL_61x73x61_YCG.nii');
 
 %% ====== 被试信息 ======
-subjects = {
-    'Huang_Ji_P4312926_29631'       % MDD
-    'Qian_Jin_Hao_P4354519_31578'   % MDD
-    'Xiong_Yi_Qi_P4355644_31630'    % BD
-    'Zhang_Yan_P4314215_29685'      % BD
-};
-group_label = [1; 1; 2; 2];
+subjects = subject_info('subjects')';
+group_label = subject_info('group_label');
 n_subj = length(subjects);
 
 %% ====== 图谱重采样匹配 BOLD 空间 ======
@@ -99,7 +97,7 @@ pfx = {'Precentral','Frontal_Sup','Frontal_Sup_Orb','Frontal_Mid','Frontal_Mid_O
 for i = 1:45; aal_names{2*i-1} = [pfx{i} '_L']; aal_names{2*i} = [pfx{i} '_R']; end
 
 % 脑掩模
-mask_file = 'D:\MRI\result\fMRI\intermediate\preproc\brain_mask_3mm.nii';
+mask_file = fullfile(result_root, 'brain_mask_3mm.nii');
 
 %% ====== 提取 ROI 时间序列 ======
 time_series_file = fullfile(out_root, 'ROI_TimeSeries.mat');
@@ -295,7 +293,7 @@ fclose(fid);
 fprintf('  节点统计表 → %s\n', out_csv_nodal);
 
 %% ====== 导出 CSV 到 Stats/ ======
-stats_dir = 'D:\MRI\result\fMRI\GraphTheory\Stats';
+stats_dir = fullfile(proj, 'result', 'fMRI', 'GraphTheory', 'Stats');
 copyfile(out_csv_global, fullfile(stats_dir, 'GraphTheory_global_stats.csv'));
 copyfile(out_csv_nodal,  fullfile(stats_dir, 'GraphTheory_nodal_stats.csv'));
 fprintf('\n统计表 → %s\n', stats_dir);

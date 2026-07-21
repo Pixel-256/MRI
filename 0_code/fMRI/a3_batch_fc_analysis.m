@@ -6,7 +6,8 @@ addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));
 fMRI_path('add');
 
 %% 配置
-result_root = 'D:\MRI\result\fMRI\intermediate\preproc';
+proj = project_root();
+result_root = fullfile(proj, 'result', 'fMRI', 'intermediate', 'preproc');
 nifti_root = fullfile(result_root, 'NIfTI');
 output_root = fullfile(result_root, 'preprocessed_v2');
 fc_root = fullfile(result_root, 'FC_Analysis');
@@ -19,7 +20,7 @@ group_info = {  % {被试名, 分组}
     'Xiong_Yi_Qi_P4355644_31630',       'BD'
     'Zhang_Yan_P4314215_29685',         'BD'
 };
-group_file = 'D:\MRI\data\Profile\副本患者收集表.xlsx';  % 备用
+group_file = fullfile(proj, 'data', 'Profile', '副本患者收集表.xlsx');  % 备用
 
 % 种子点定义 (MNI 坐标 mm, 半径 mm)
 seeds = struct();

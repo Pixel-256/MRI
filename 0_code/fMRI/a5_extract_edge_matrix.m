@@ -5,7 +5,8 @@
 addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));
 fMRI_path('add');
 
-result_root = 'D:\MRI\result\fMRI\intermediate\preproc';
+proj = project_root();
+result_root = fullfile(proj, 'result', 'fMRI', 'intermediate', 'preproc');
 fc_root = fullfile(result_root, 'FC_Analysis');
 edge_dir = fullfile(fc_root, 'EdgeFiles');
 if ~exist(edge_dir, 'dir'); mkdir(edge_dir); end
@@ -17,18 +18,12 @@ seeds = {'DLPFC_L','DLPFC_R','rACC','sgACC','Thalamus_L','Thalamus_R',...
          'PCC','NAcc_L'};
 n_seeds = length(seeds);
 
-subjects = {
-    'Huang_Ji_P4312926_29631'
-    'Qian_Jin_Hao_P4354519_31578'
-    'Xiong_Yi_Qi_P4355644_31630'
-    'Zhang_Yan_P4314215_29685'
-};
-
+s_info = subject_info();
+subjects = s_info.subjects;
 group_map = containers.Map();
-group_map('Huang_Ji_P4312926_29631') = 'MDD';
-group_map('Qian_Jin_Hao_P4354519_31578') = 'MDD';
-group_map('Xiong_Yi_Qi_P4355644_31630') = 'BD';
-group_map('Zhang_Yan_P4314215_29685') = 'BD';
+for si = 1:length(subjects)
+    group_map(subjects{si}) = s_info.groups{si};
+end
 
 fprintf('提取种子间连接矩阵...\n\n');
 

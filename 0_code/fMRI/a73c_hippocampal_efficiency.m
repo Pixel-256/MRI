@@ -8,19 +8,21 @@
 % 输出: result/fMRI/GraphTheory/Stats/ + Figures/
 
 fMRI_path('add');
+proj = project_root();
 
-gt_root = 'D:\MRI\result\fMRI\intermediate\FC_GraphTheory';
-stats_out = 'D:\MRI\result\fMRI\GraphTheory\Hippocampal';
-fig_out   = 'D:\MRI\result\fMRI\GraphTheory\Hippocampal';
+gt_root = fullfile(proj, 'result', 'fMRI', 'intermediate', 'FC_GraphTheory');
+stats_out = fullfile(proj, 'result', 'fMRI', 'GraphTheory', 'Hippocampal');
+fig_out   = fullfile(proj, 'result', 'fMRI', 'GraphTheory', 'Hippocampal');
 if ~exist(stats_out, 'dir'); mkdir(stats_out); end
 
 load(fullfile(gt_root, 'GraphMetrics.mat'), 'nodal_auc', 'nodal_metrics', 'sparsity_range', 'valid_subj', 'global_metrics');
 
-% 被试分组（4 名：2 MDD + 2 BD）
-subjects = {'Huang_Ji','Qian_Jin_Hao','Xiong_Yi_Qi','Zhang_Yan'};
-groups   = {'MDD','MDD','BD','BD'};
-mdd_idx  = find(strcmp(groups,'MDD'));
-bd_idx   = find(strcmp(groups,'BD'));
+% 被试分组
+si = subject_info();
+subjects = si.short;
+groups   = si.groups;
+mdd_idx  = si.mdd_idx;
+bd_idx   = si.bd_idx;
 
 % AAL-90 海马索引：37=Hippocampus_L, 38=Hippocampus_R
 hip_idx = [37, 38];  % L, R

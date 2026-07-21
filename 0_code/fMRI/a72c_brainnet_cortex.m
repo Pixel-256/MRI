@@ -8,12 +8,13 @@
 %   Option → Volume → Display:Positive&Negative, 调色标
 %   Option → Save Config → 保存为 brainnet_cortex_cfg.mat
 
-brainnet_path = 'D:\MRI\toolbox\fMRI常用工具包\fMRI常用工具包\BrainNet';
+proj = project_root();
+brainnet_path = fullfile(proj, 'toolbox', 'fMRI常用工具包', 'fMRI常用工具包', 'BrainNet');
 addpath(brainnet_path);
 addpath(fullfile(brainnet_path, 'BrainNet_spm12_files'));  % BrainNet_spm_vol 等
 
-stats_root = 'D:\MRI\result\fMRI\intermediate\FC_GroupStats_PALM';
-out_dir = 'D:\MRI\result\fMRI\FC\Figures';
+stats_root = fullfile(proj, 'result', 'fMRI', 'intermediate', 'FC_GroupStats_PALM');
+out_dir = fullfile(proj, 'result', 'fMRI', 'FC', 'Figures');
 cfg_file = fullfile(out_dir, 'brainnet_cortex_cfg.mat');
 if ~exist(out_dir, 'dir'); mkdir(out_dir); end
 if ~exist(cfg_file, 'file')

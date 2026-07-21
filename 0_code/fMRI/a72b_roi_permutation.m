@@ -3,12 +3,13 @@
 % 在 22 种子 ROI 处取值, 逐 ROI t 检验 + max-statistic 校正
 
 addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));
+proj = project_root();
 fMRI_path('add');
 
-result_root = 'D:\MRI\result\fMRI\intermediate\preproc';
+result_root = fullfile(proj, 'result', 'fMRI', 'intermediate', 'preproc');
 reho_root = fullfile(result_root, 'ReHo');
 falff_root = fullfile(result_root, 'fALFF');
-out_root = 'D:\MRI\result\fMRI\intermediate\FC_ReHo_fALFF_ROIStats';
+out_root = fullfile(proj, 'result', 'fMRI', 'intermediate', 'FC_ReHo_fALFF_ROIStats');
 if ~exist(out_root, 'dir'); mkdir(out_root); end
 
 %% 种子坐标
@@ -26,13 +27,8 @@ seed_names = {'DLPFC_L','DLPFC_R','rACC','sgACC','Thalamus_L','Thalamus_R',...
 n_roi = 22;
 
 %% 被试
-subjects = {
-    'Huang_Ji_P4312926_29631'
-    'Qian_Jin_Hao_P4354519_31578'
-    'Xiong_Yi_Qi_P4355644_31630'
-    'Zhang_Yan_P4314215_29685'
-};
-grp = [1; 1; 2; 2];  % 1=MDD, 2=BD
+subjects = subject_info('subjects')';
+grp = subject_info('group_label');
 
 n1 = sum(grp==1); n2 = sum(grp==2);
 

@@ -3,13 +3,14 @@
 %   输入: a71_edge_permutation + a72b_roi_permutation
 
 addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));
+proj = project_root();
 fMRI_path('add');
 
-result_root = 'D:\MRI\result\fMRI\intermediate\preproc';
+result_root = fullfile(proj, 'result', 'fMRI', 'intermediate', 'preproc');
 edge_dir = fullfile(result_root, 'FC_Analysis', 'EdgeFiles');
-edge_stats_root = 'D:\MRI\result\fMRI\intermediate\FC_EdgeStats';
-roi_stats_root = 'D:\MRI\result\fMRI\intermediate\FC_ReHo_fALFF_ROIStats';
-out_root = 'D:\MRI\result\fMRI\FC\Stats';
+edge_stats_root = fullfile(proj, 'result', 'fMRI', 'intermediate', 'FC_EdgeStats');
+roi_stats_root = fullfile(proj, 'result', 'fMRI', 'intermediate', 'FC_ReHo_fALFF_ROIStats');
+out_root = fullfile(proj, 'result', 'fMRI', 'FC', 'Stats');
 if ~exist(out_root, 'dir'); mkdir(out_root); end
 
 seed_names_sym = {'DLPFC_L','Thalamus_L','Amygdala_L','Insula_L','Hippocampus_L','OFC_L','Auditory_L','Caudate_L','NAcc_L',...

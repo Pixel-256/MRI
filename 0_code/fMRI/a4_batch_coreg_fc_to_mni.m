@@ -5,7 +5,8 @@
 addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));
 fMRI_path('add');
 
-result_root = 'D:\MRI\result\fMRI\intermediate\preproc';
+proj = project_root();
+result_root = fullfile(proj, 'result', 'fMRI', 'intermediate', 'preproc');
 fc_root = fullfile(result_root, 'FC_Analysis');
 preproc_root = fullfile(result_root, 'preprocessed_v2');
 out_root = fullfile(result_root, 'FC_Analysis_MNI');
@@ -36,12 +37,7 @@ seeds = {'DLPFC_L','DLPFC_R','rACC','sgACC','Thalamus_L','Thalamus_R',...
          'Precuneus','Auditory_L','Auditory_R','Caudate_L','Caudate_R',...
          'PCC','NAcc_L'};
 
-subjects = {
-    'Huang_Ji_P4312926_29631'
-    'Qian_Jin_Hao_P4354519_31578'
-    'Xiong_Yi_Qi_P4355644_31630'
-    'Zhang_Yan_P4314215_29685'
-};
+subjects = subject_info('subjects');
 
 %% Step 1: 配准参数 — wtemp 第1个 volume → MNI
 src_wtemp = fullfile(preproc_root, subjects{1}, 'FinalOutput', 'wtemp_4d_dartel.nii');
@@ -118,8 +114,7 @@ end
 gm_dir = fullfile(out_root, 'Group_Mean');
 if ~exist(gm_dir, 'dir'); mkdir(gm_dir); end
 
-mdd_subjs = {'Huang_Ji_P4312926_29631', 'Qian_Jin_Hao_P4354519_31578'};
-bd_subjs = {'Xiong_Yi_Qi_P4355644_31630', 'Zhang_Yan_P4314215_29685'};
+s = subject_info(); mdd_subjs = s.subjects(s.mdd_idx); bd_subjs = s.subjects(s.bd_idx);
 
 for si = 1:length(seeds)
     for grp = {'MDD', 'BD'}

@@ -3,25 +3,21 @@
 % 依赖：DPABI y_GroupAnalysis_PermutationTest_Image + PALM
 
 addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));
+proj = project_root();
 fMRI_path('add');
 
 % PALM / DPABI Stats 路径
-palm_root = 'D:\MRI\toolbox\fMRI常用工具包\fMRI常用工具包\DPABI_V4.2_190919\StatisticalAnalysis';
+palm_root = fullfile(proj, 'toolbox', 'fMRI常用工具包', 'fMRI常用工具包', 'DPABI_V4.2_190919', 'StatisticalAnalysis');
 addpath(genpath(palm_root));
 
-result_root = 'D:\MRI\result\fMRI\intermediate\preproc';
+result_root = fullfile(proj, 'result', 'fMRI', 'intermediate', 'preproc');
 fc_root = fullfile(result_root, 'FC_Analysis');
-out_root = 'D:\MRI\result\fMRI\intermediate\FC_GroupStats_PALM';
+out_root = fullfile(proj, 'result', 'fMRI', 'intermediate', 'FC_GroupStats_PALM');
 if ~exist(out_root, 'dir'); mkdir(out_root); end
 
-%% 分组信息（2 MDD + 2 BD）
-subjects = {
-    'Huang_Ji_P4312926_29631'
-    'Qian_Jin_Hao_P4354519_31578'
-    'Xiong_Yi_Qi_P4355644_31630'
-    'Zhang_Yan_P4314215_29685'
-};
-group_label = [1; 1; 2; 2];   % 1=MDD, 2=BD
+%% 分组信息
+subjects = subject_info('subjects')';
+group_label = subject_info('group_label');
 
 seeds = {'DLPFC_L','DLPFC_R','rACC','sgACC','Thalamus_L','Thalamus_R',...
          'Amygdala_L','Amygdala_R','Insula_L','Insula_R',...

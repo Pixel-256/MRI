@@ -5,13 +5,14 @@
 % 输出: result/fMRI/ICA/Figures/
 
 fMRI_path('add');
+proj = project_root();
 spm('defaults','FMRI');
-addpath('D:\MRI\toolbox\fMRI常用工具包\fMRI常用工具包\BrainNet');
-addpath(fullfile('D:\MRI\toolbox\fMRI常用工具包\fMRI常用工具包\BrainNet','BrainNet_spm12_files'));
+addpath(fullfile(proj, 'toolbox', 'fMRI常用工具包', 'fMRI常用工具包', 'BrainNet'));
+addpath(fullfile(proj, 'toolbox', 'fMRI常用工具包', 'fMRI常用工具包', 'BrainNet', 'BrainNet_spm12_files'));
 
-ica_root  = 'D:\MRI\result\fMRI\intermediate\ICA';
-fig_out   = 'D:\MRI\result\fMRI\ICA\Figures';
-stats_out = 'D:\MRI\result\fMRI\ICA\Stats';
+ica_root  = fullfile(proj, 'result', 'fMRI', 'intermediate', 'ICA');
+fig_out   = fullfile(proj, 'result', 'fMRI', 'ICA', 'Figures');
+stats_out = fullfile(proj, 'result', 'fMRI', 'ICA', 'Stats');
 if ~exist(fig_out,'dir'); mkdir(fig_out); end
 
 load(fullfile(ica_root, 'MDD_BD_ICA_results.mat'), ...
@@ -104,8 +105,8 @@ fprintf('===== 3. 成分 BrainNet 皮层渲染 =====\n');
 [~, rank_lf] = sort(lf_ratio, 'descend');
 show_comps = rank_lf(1:min(3, n_comp));
 
-surf = fullfile('D:\MRI\toolbox\fMRI常用工具包\fMRI常用工具包\BrainNet','Data','SurfTemplate','BrainMesh_ICBM152.nv');
-cfg_file = fullfile('D:\MRI\result\fMRI\FC\Figures','brainnet_cortex_cfg.mat');
+surf = fullfile(proj, 'toolbox', 'fMRI常用工具包', 'fMRI常用工具包', 'BrainNet', 'Data', 'SurfTemplate', 'BrainMesh_ICBM152.nv');
+cfg_file = fullfile(proj, 'result', 'fMRI', 'FC', 'Figures', 'brainnet_cortex_cfg.mat');
 if ~exist(cfg_file, 'file')
     fprintf('  ⚠ BrainNet cfg 不存在，请先在 FC GUI 中保存: %s\n', cfg_file);
 else

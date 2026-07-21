@@ -5,33 +5,28 @@
 addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));
 fMRI_path('add');
 
-result_root = 'D:\MRI\result\fMRI\intermediate\preproc';
+proj = project_root();
+result_root = fullfile(proj, 'result', 'fMRI', 'intermediate', 'preproc');
 fc_root = fullfile(result_root, 'FC_Analysis');
 mni_root = fullfile(result_root, 'FC_Analysis_MNI');
 node_dir = fullfile(fc_root, 'NodeFiles');
 edge_dir = fullfile(fc_root, 'EdgeFiles');
-out_root = 'D:\MRI\result\fMRI\intermediate\BrainNet_Data';
+out_root = fullfile(proj, 'result', 'fMRI', 'intermediate', 'BrainNet_Data');
 
 if exist(out_root, 'dir'); rmdir(out_root, 's'); end
 
-subjects = {
-    'Huang_Ji_P4312926_29631'
-    'Qian_Jin_Hao_P4354519_31578'
-    'Xiong_Yi_Qi_P4355644_31630'
-    'Zhang_Yan_P4314215_29685'
-};
+s_info = subject_info();
+subjects = s_info.subjects;
+group_map = containers.Map();
+for si = 1:length(subjects)
+    group_map(subjects{si}) = s_info.groups{si};
+end
 
 seeds = {'DLPFC_L','DLPFC_R','rACC','sgACC','Thalamus_L','Thalamus_R',...
          'Amygdala_L','Amygdala_R','Insula_L','Insula_R',...
          'Hippocampus_L','Hippocampus_R','mPFC','OFC_L','OFC_R',...
          'Precuneus','Auditory_L','Auditory_R','Caudate_L','Caudate_R',...
          'PCC','NAcc_L'};
-
-group_map = containers.Map();
-group_map('Huang_Ji_P4312926_29631') = 'MDD';
-group_map('Qian_Jin_Hao_P4354519_31578') = 'MDD';
-group_map('Xiong_Yi_Qi_P4355644_31630') = 'BD';
-group_map('Zhang_Yan_P4314215_29685') = 'BD';
 
 for s = 1:length(subjects)
     subj = subjects{s};

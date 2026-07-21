@@ -33,7 +33,8 @@ addpath(fullfile(fileparts(mfilename('fullpath')), 'utils'));
 fMRI_path('add');
 
 %% 配置
-result_root = 'D:\MRI\result\fMRI\intermediate\preproc';
+proj = project_root();
+result_root = fullfile(proj, 'result', 'fMRI', 'intermediate', 'preproc');
 nifti_root = fullfile(result_root, 'NIfTI');
 output_root = fullfile(result_root, 'preprocessed_v2');
 
@@ -741,7 +742,7 @@ for s = 1:length(subj_dirs)
     merged_4d_file = '';
     if params.is_reho
         % 确保工具函数路径有效（DARTEL 可能重置路径）
-        addpath('D:\MRI\0_code\fMRI');
+        addpath(fullfile(proj, '0_code', 'fMRI'));
         final_dir = fullfile(subj_output, 'FinalOutput');
         if exist(final_dir, 'dir')
             final_files = dir(fullfile(final_dir, '*.nii'));
@@ -884,19 +885,6 @@ fprintf('日志文件: %s\n', log_file);
 fprintf('头动报告: %s\n', qc_file);
 fprintf('========================================\n');
 
-
-%% 清理 fMRI 工具包路径（避免影响其他工具箱如 EEGLAB）
-if exist('spm_dir', 'var') && exist(spm_dir, 'dir')
-    rmpath(spm_dir);
-end
-if exist('dpabi_dir', 'var') && exist(dpabi_dir, 'dir')
-    rmpath(fullfile(dpabi_dir, 'DPARSF', 'Subfunctions'));
-end
-if exist('dpabi_spm', 'var') && exist(dpabi_spm, 'dir')
-    rmpath(genpath(dpabi_spm));
-end
-clear spm_dir dpabi_dir dpabi_spm palm_dir ft_compat
-fprintf('已清理 fMRI 工具包路径');
 
 %% 清理 fMRI 工具包路径
 fMRI_path('remove');

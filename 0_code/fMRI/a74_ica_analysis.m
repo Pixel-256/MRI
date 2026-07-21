@@ -10,19 +10,20 @@
 
 %% ====== 路径 ======
 fMRI_path('add');
-gift_root = 'D:\MRI\toolbox\fMRI常用工具包\gift\GroupICAT\icatb';
+proj = project_root();
+gift_root = fullfile(proj, 'toolbox', 'fMRI常用工具包', 'gift', 'GroupICAT', 'icatb');
 addpath(genpath(gift_root));
 spm('defaults','FMRI');
 
-subjects = {'Huang_Ji_P4312926_29631','Qian_Jin_Hao_P4354519_31578',...
-            'Xiong_Yi_Qi_P4355644_31630','Zhang_Yan_P4314215_29685'};
-groups   = {'MDD','MDD','BD','BD'};
-n_subj   = length(subjects);
+si = subject_info();
+subjects = si.subjects;
+groups   = si.groups;
+n_subj   = si.n_subj;
 n_comp   = 30;
 TR_sec   = 0.9;
 
-ica_root  = 'D:\MRI\result\fMRI\intermediate\ICA';
-stats_out = 'D:\MRI\result\fMRI\ICA\Stats';
+ica_root  = fullfile(proj, 'result', 'fMRI', 'intermediate', 'ICA');
+stats_out = fullfile(proj, 'result', 'fMRI', 'ICA', 'Stats');
 if ~exist(stats_out,'dir'); mkdir(stats_out); end
 
 fprintf('\n========================================\n');

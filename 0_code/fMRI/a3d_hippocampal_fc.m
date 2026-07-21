@@ -9,20 +9,21 @@
 % 输出: result/fMRI/FC/Hippocampal/
 
 fMRI_path('add');
+proj = project_root();
 
 %% ====== 路径 ======
-fc_root   = 'D:\MRI\result\fMRI\intermediate\preproc\FC_Analysis';
+fc_root   = fullfile(proj, 'result', 'fMRI', 'intermediate', 'preproc', 'FC_Analysis');
 edge_dir  = fullfile(fc_root, 'EdgeFiles');
-stats_in  = 'D:\MRI\result\fMRI\intermediate\FC_ReHo_fALFF_ROIStats';
-out_dir   = 'D:\MRI\result\fMRI\FC\Hippocampal';
+stats_in  = fullfile(proj, 'result', 'fMRI', 'intermediate', 'FC_ReHo_fALFF_ROIStats');
+out_dir   = fullfile(proj, 'result', 'fMRI', 'FC', 'Hippocampal');
 if ~exist(out_dir, 'dir'); mkdir(out_dir); end
 
-subjects = {'Huang_Ji_P4312926_29631','Qian_Jin_Hao_P4354519_31578',...
-            'Xiong_Yi_Qi_P4355644_31630','Zhang_Yan_P4314215_29685'};
-groups   = {'MDD','MDD','BD','BD'};
-grp_code = [1, 1, 2, 2];
-mdd_idx  = find(grp_code == 1);
-bd_idx   = find(grp_code == 2);
+si = subject_info();
+subjects = si.subjects;
+groups   = si.groups;
+grp_code = si.group_label';
+mdd_idx  = si.mdd_idx;
+bd_idx   = si.bd_idx;
 
 % 种子索引（与 a5 一致的对称顺序）
 seed_names = {'DLPFC_L','Thalamus_L','Amygdala_L','Insula_L','Hippocampus_L','OFC_L','Auditory_L','Caudate_L','NAcc_L',...

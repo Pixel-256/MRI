@@ -10,13 +10,14 @@
 %       result/fMRI/ICA/Figures/
 
 fMRI_path('add');
+proj = project_root();
 spm('defaults','FMRI');
 
-ica_root    = 'D:\MRI\result\fMRI\intermediate\ICA';
-stats_out   = 'D:\MRI\result\fMRI\ICA\Hippocampal';
-fig_out     = 'D:\MRI\result\fMRI\ICA\Hippocampal';
-fc_root     = 'D:\MRI\result\fMRI\intermediate\preproc\FC_Analysis';
-gt_root     = 'D:\MRI\result\fMRI\intermediate\FC_GraphTheory';
+ica_root    = fullfile(proj, 'result', 'fMRI', 'intermediate', 'ICA');
+stats_out   = fullfile(proj, 'result', 'fMRI', 'ICA', 'Hippocampal');
+fig_out     = fullfile(proj, 'result', 'fMRI', 'ICA', 'Hippocampal');
+fc_root     = fullfile(proj, 'result', 'fMRI', 'intermediate', 'preproc', 'FC_Analysis');
+gt_root     = fullfile(proj, 'result', 'fMRI', 'intermediate', 'FC_GraphTheory');
 
 load(fullfile(ica_root, 'MDD_BD_ICA_results.mat'), ...
     'comp_3d','subj_tc','fnc_all','fnc_mdd','fnc_bd','fnc_diff',...
@@ -29,7 +30,8 @@ fprintf('===== 1. 海马 ROI 掩膜 =====\n');
 aal_file = fullfile(gt_root, 'AAL_resampled.nii');
 if ~exist(aal_file, 'file')
     % 回退：用 AAL 模板重采样
-    aal_orig = 'D:\MRI\toolbox\fMRI常用工具包\fMRI常用工具包\DPABI_V4.2_190919\Templates\AAL_90_2x2x2.nii';
+    aal_orig = fullfile(proj, 'toolbox', 'fMRI常用工具包', 'fMRI常用工具包', ...
+                          'DPABI_V4.2_190919', 'Templates', 'AAL_90_2x2x2.nii');
     if ~exist(aal_orig, 'file')
         error('AAL 模板未找到: %s', aal_orig);
     end
