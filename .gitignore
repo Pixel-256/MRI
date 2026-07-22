@@ -10,4 +10,4 @@ papers/
 *.nii.gz
 *.pyc
 __pycache__/
-*.asv
+*.asvresult/fMRI/*.rar
