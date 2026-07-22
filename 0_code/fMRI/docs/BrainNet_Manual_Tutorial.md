@@ -15,7 +15,7 @@ FC_Analysis_MNI\
     └── MDD_mean_wzFC_*.nii                     (MDD 平均)
 ```
 
-完整路径示例：`D:\MRI\result\fMRI_preproc\FC_Analysis_MNI\Huang_Ji_P4312926_29631\wzFC_DLPFC_L.nii`
+完整路径示例：`<proj_root>/result/fMRI/intermediate/preproc/FC_Analysis_MNI/Huang_Ji_P4312926_29631/wzFC_DLPFC_L.nii`
 ```
 
 ## 出图步骤
@@ -25,8 +25,8 @@ FC_Analysis_MNI\
 在 MATLAB Desktop 命令窗口：
 
 ```matlab
-addpath('D:\MRI\toolbox\fMRI常用工具包\fMRI常用工具包\BrainNet')
-addpath('D:\MRI\toolbox\fMRI常用工具包\fMRI常用工具包\BrainNet\Data\SurfTemplate')
+addpath(fullfile(project_root, 'toolbox', 'fMRI常用工具包', 'fMRI常用工具包', 'BrainNet'))
+addpath(fullfile(project_root, 'toolbox', 'fMRI常用工具包', 'fMRI常用工具包', 'BrainNet', 'Data', 'SurfTemplate'))
 BrainNet
 ```
 

@@ -99,9 +99,9 @@ BrainNet 渲染图 ── PNG/TIFF ── 7种子 × 多视图 ── ❌ 待生
 
 | 组件 | 路径 |
 |------|------|
-| SPM12 | `D:\MRI\Osprey\Toolbox_spm12\spm` |
-| DPABI | `D:\MRI\toolbox\fMRI常用工具包\DPABI_V4.2_190919` |
-| BrainNet Viewer | `D:\MRI\toolbox\fMRI常用工具包\BrainNet\BrainNet.m` |
-| 0_code | `D:\MRI\0_code\fMRI` |
-| FC 数据 | `D:\MRI\result\fMRI_preproc\FC_Analysis` |
-| 预处理 | `D:\MRI\result\fMRI_preproc\preprocessed_v2` |
+| SPM12 | `<proj_root>/Osprey/Toolbox_spm12/spm` |
+| DPABI | `<proj_root>/toolbox/fMRI常用工具包/DPABI_V4.2_190919` |
+| BrainNet Viewer | `<proj_root>/toolbox/fMRI常用工具包/BrainNet/BrainNet.m` |
+| 0_code | `<proj_root>/0_code/fMRI` |
+| FC 数据 | `<proj_root>/result/fMRI/intermediate/preproc/FC_Analysis` |
+| 预处理 | `<proj_root>/result/fMRI/intermediate/preproc/preprocessed_v2` |

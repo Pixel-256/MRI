@@ -1,13 +1,14 @@
 # 只跟踪自己的代码 + result 最终输出
-data/
-Osprey/
-toolbox/
-test_Tao/
-30562/
-papers/
-.claude/
+*.asvresult/fMRI/*.rar
 *.nii
 *.nii.gz
 *.pyc
+.claude/
+30562/
+Osprey/
 __pycache__/
-*.asvresult/fMRI/*.rar
+data/
+papers/
+result/fMRI/*.rar
+test_Tao/
+toolbox/

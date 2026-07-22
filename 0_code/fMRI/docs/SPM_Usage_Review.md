@@ -90,7 +90,7 @@ spm_write_vol(V, data);
 ### ❌ 错误
 
 ```matlab
-fc_root = 'D:\MRI\result\fMRI_preproc\FC_Analysis';
+fc_root = 'result/fMRI/intermediate/preproc/FC_Analysis';
 out_dir = fullfile(fc_root, 'Group_Comparison');  % 路径含中文
 spm_jobman('run', matlabbatch);  % SPM 写 SPM.mat 时 save 失败
 ```
@@ -100,7 +100,7 @@ SPM 的 `save` 在中文 Windows/GKB 编码下无法处理路径中的 Unicode �
 ### ✅ 正确
 
 ```matlab
-out_dir = 'D:\MRI\result\FC_GroupStats';  % 纯 ASCII 路径
+out_dir = 'result/FC_GroupStats';  % 纯 ASCII 路径
 ```
 
 ### 教训

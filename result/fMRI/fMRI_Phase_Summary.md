@@ -122,7 +122,7 @@ Caudate_L/R  PCC          NAcc_L
 
 **核心问题**: 数据驱动地分离出默认网络（DMN）、突显网络（SN）和执行网络（CEN），观察 MDD vs BD 在大尺度脑网络内部及网络间连接的差异。
 
-**工具**: **GIFT v4.0.6.0**（已安装于 `D:\MRI\toolbox\fMRI常用工具包\gift\`）
+**工具**: **GIFT v4.0.6.0**（已安装于 `toolbox/fMRI常用工具包/gift/`）
 
 ### 分析流程
 
