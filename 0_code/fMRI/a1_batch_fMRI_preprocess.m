@@ -427,7 +427,11 @@ for s = 1:length(subj_dirs)
     % 使用之前找到的 T1 目录
     t1_file = '';
     if ~isempty(t1_dir)
-        t1_nii = dir(fullfile(t1_dir, '*.nii'));
+        t1_nii = dir(fullfile(t1_dir, 'vol_*.nii'));  % 排除 Template_*.nii
+        if isempty(t1_nii)
+            t1_nii = dir(fullfile(t1_dir, '*.nii'));
+            t1_nii = t1_nii(~startsWith({t1_nii.name}, 'Template_'));
+        end
         if ~isempty(t1_nii)
             t1_file = fullfile(t1_dir, t1_nii(1).name);
         end
@@ -813,11 +817,13 @@ for s = 1:length(subj_dirs)
         end
     end
 
-    % 清理 T1 目录中间文件
+    % 清理 T1 目录中间文件（含 DARTEL 模板和 flow field）
     if ~isempty(t1_dir)
         for f = dir(fullfile(t1_dir, '*_seg8.mat'))'; delete(fullfile(t1_dir, f.name)); end
         for f = dir(fullfile(t1_dir, 'm*.nii'))'; delete(fullfile(t1_dir, f.name)); end
         for f = dir(fullfile(t1_dir, 'y_*.nii'))'; delete(fullfile(t1_dir, f.name)); end
+        for f = dir(fullfile(t1_dir, 'Template_*.nii'))'; delete(fullfile(t1_dir, f.name)); end
+        for f = dir(fullfile(t1_dir, 'u_*.nii'))'; delete(fullfile(t1_dir, f.name)); end
     end
 
     % 清理 SPM 批处理配置文件

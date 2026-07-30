@@ -26,23 +26,30 @@ load(fullfile(ica_root, 'MDD_BD_ICA_results.mat'), ...
 %% ====== 1. 准备海马 ROI 掩膜 ======
 fprintf('===== 1. 海马 ROI 掩膜 =====\n');
 
-% 从 a73a 中间数据加载重采样后的 AAL
-aal_file = fullfile(gt_root, 'AAL_resampled.nii');
-if ~exist(aal_file, 'file')
-    % 回退：用 AAL 模板重采样
+% 加载 AAL 图谱
+aal_orig = fullfile(proj, 'toolbox', 'fMRI常用工具包', 'fMRI常用工具包', ...
+    'DPABI_V4.2_190919', 'Templates', 'AAL_61x73x61_YCG.nii');
+if ~exist(aal_orig, 'file')
     aal_orig = fullfile(proj, 'toolbox', 'fMRI常用工具包', 'fMRI常用工具包', ...
-                          'DPABI_V4.2_190919', 'Templates', 'AAL_90_2x2x2.nii');
-    if ~exist(aal_orig, 'file')
-        error('AAL 模板未找到: %s', aal_orig);
-    end
-    % 以成分图为参考重采样
-    Vref = spm_vol(fullfile(ica_root, 'MDD_BD_ICA_agg__component_ica_.nii'));
+        'DPABI_V4.2_190919', 'Templates', 'aal.nii');
+end
+assert(exist(aal_orig, 'file') == 2, 'AAL 模板未找到');
+
+% 以成分图为参考重采样
+aal_file = fullfile(ica_root, 'AAL_resampled_hip.nii');
+if ~exist(aal_file, 'file')
     ref = fullfile(ica_root, 'MDD_BD_ICA_agg__component_ica_.nii');
-    spm_reslice(strvcat(ref, aal_orig), 'interp', 0);  % nearest-neighbor
-    % 输出文件被命名为 raaal_orig...
-    [p, f, e] = fileparts(aal_orig);
-    aal_file = fullfile(p, ['r' f e]);
-    if ~exist(aal_file, 'file'); aal_file = fullfile(p, 'rAAL_90_2x2x2.nii'); end
+    if ~exist(ref, 'file'); error('成分模板参考图未找到'); end
+    clear matlabbatch
+    matlabbatch{1}.spm.spatial.coreg.write.ref = {ref};
+    matlabbatch{1}.spm.spatial.coreg.write.source = {aal_orig};
+    matlabbatch{1}.spm.spatial.coreg.write.roptions.interp = 0;
+    matlabbatch{1}.spm.spatial.coreg.write.roptions.wrap = [0 0 0];
+    matlabbatch{1}.spm.spatial.coreg.write.roptions.mask = 0;
+    matlabbatch{1}.spm.spatial.coreg.write.roptions.prefix = 'r';
+    spm_jobman('run', matlabbatch);
+    [p, n, e] = fileparts(aal_orig);
+    movefile(fullfile(p, ['r' n e]), aal_file, 'f');
     if ~exist(aal_file, 'file'); error('AAL 重采样失败'); end
 end
 

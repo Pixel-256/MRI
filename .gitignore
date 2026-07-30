@@ -4,11 +4,15 @@
 *.nii.gz
 *.pyc
 .claude/
+0_code/fMRI/a72b_roi_permutation_issues.json
 30562/
 Osprey/
 __pycache__/
 data/
+hip_analysis_package.rar
 papers/
 result/fMRI/*.rar
+result/fMRI/FC/Auditory_Figures/*.png
+result/fMRI/FC/Auditory_ROI/*.csv
 test_Tao/
 toolbox/

@@ -13,13 +13,9 @@ output_root = fullfile(result_root, 'preprocessed_v2');
 fc_root = fullfile(result_root, 'FC_Analysis');
 if ~exist(fc_root, 'dir'); mkdir(fc_root); end
 
-% 分组配置（手动指定，也可从 Excel 读取）
-group_info = {  % {被试名, 分组}
-    'Huang_Ji_P4312926_29631',          'MDD'
-    'Qian_Jin_Hao_P4354519_31578',      'MDD'
-    'Xiong_Yi_Qi_P4355644_31630',       'BD'
-    'Zhang_Yan_P4314215_29685',         'BD'
-};
+% 分组配置（从 subject_info 读取）
+si = subject_info();
+group_info = [si.subjects; si.groups]';
 group_file = fullfile(proj, 'data', 'Profile', '副本患者收集表.xlsx');  % 备用
 
 % 种子点定义 (MNI 坐标 mm, 半径 mm)

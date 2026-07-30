@@ -111,6 +111,14 @@ if ~exist(time_series_file, 'file')
             fprintf('  跳过: %s (缺 BOLD)\n', subj); all_ts{s} = []; continue;
         end
         fprintf('  [%d/%d] %s\n', s, n_subj, subj);
+        % 检查 BOLD 尺寸是否匹配 mask（Duan 的空间不同，需跳过）
+        Vbold = spm_vol(bold_file);
+        Vmask = spm_vol(mask_file);
+        if ~isequal(Vbold(1).dim(1:3), Vmask.dim(1:3))
+            fprintf('    ⏭ BOLD 尺寸 [%s] ≠ mask [%s]，跳过\n', ...
+                sprintf('%d ', Vbold(1).dim(1:3)), sprintf('%d ', Vmask.dim(1:3)));
+            all_ts{s} = []; continue;
+        end
         [ROISignals] = y_ExtractROISignal(...
             bold_file, ...
             {aal_resampled}, ...

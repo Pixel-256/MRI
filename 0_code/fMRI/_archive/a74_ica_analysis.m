@@ -16,9 +16,15 @@ addpath(genpath(gift_root));
 spm('defaults','FMRI');
 
 si = subject_info();
-subjects = si.subjects;
-groups   = si.groups;
-n_subj   = si.n_subj;
+all_subjects = si.subjects;
+all_groups   = si.groups;
+
+% ICA 排除了 3 个空间不一致的被试（Li/Cheng/Duan）
+% batch config 按索引 [1,2,3,4,7,8,9] 排列
+ica_idx = [1,2,3,4,7,8,9];
+subjects = all_subjects(ica_idx);
+groups   = all_groups(ica_idx);
+n_subj   = length(subjects);
 n_comp   = 30;
 TR_sec   = 0.9;
 
@@ -34,10 +40,47 @@ fprintf('========================================\n');
 param_file = fullfile(ica_root, 'MDD_BD_ICA_ica_parameter_info.mat');
 if ~exist(param_file, 'file')
     fprintf('>>> GIFT 批处理 ...\n');
-    batch_file = fullfile(ica_root, 'MDD_BD_ICA_batch_config.m');
-    if ~exist(batch_file, 'file')
-        error('请先创建 batch config: MDD_BD_ICA_batch_config.m');
+
+    % 自动检测尺寸一致的被试
+    fc_root = fullfile(proj, 'result', 'fMRI', 'intermediate', 'preproc', 'FC_Analysis');
+    valid_idx = []; ref_dim = [];
+    for s = 1:length(all_subjects)
+        f = fullfile(fc_root, all_subjects{s}, 'resampled_3mm.nii');
+        if ~exist(f, 'file'); continue; end
+        V = spm_vol(f);
+        if isempty(ref_dim); ref_dim = V(1).dim(1:3); valid_idx = s;
+        elseif isequal(V(1).dim(1:3), ref_dim); valid_idx(end+1) = s; end
     end
+    ica_idx = valid_idx;
+    subjects = all_subjects(ica_idx);
+    groups   = all_groups(ica_idx);
+    n_subj   = length(subjects);
+
+    % 自动生成 batch config
+    batch_file = fullfile(ica_root, 'MDD_BD_ICA_batch_config.m');
+    fid = fopen(batch_file, 'w');
+    fprintf(fid, '%% Auto-generated GIFT batch config\n');
+    fprintf(fid, 'modalityType = ''fMRI'';\nwhich_analysis = 1;\ngroup_ica_type = ''spatial'';\n');
+    fprintf(fid, 'TR = 0.9;\ndataSelectionMethod = 4;\n');
+    fprintf(fid, 'input_data_file_patterns = {\n');
+    for s = 1:n_subj
+        fprintf(fid, '    ''%s''\n', fullfile(fc_root, subjects{s}, 'resampled_3mm.nii'));
+    end
+    fprintf(fid, '};\n');
+    fprintf(fid, 'input_design_matrices = {};\ndummy_scans = 0;\n');
+    fprintf(fid, 'outputDir = ''%s'';\nprefix = ''MDD_BD_ICA'';\nmaskFile = [];\n', ica_root);
+    fprintf(fid, 'group_pca_type = ''subject specific'';\nbackReconType = ''gica'';\n');
+    fprintf(fid, 'preproc_type = 3;\npcaType = 1;\n');
+    fprintf(fid, 'pca_opts.stack_data = ''yes'';\npca_opts.storage = ''full'';\n');
+    fprintf(fid, 'pca_opts.precision = ''double'';\npca_opts.eig_solver = ''selective'';\n');
+    fprintf(fid, 'numReductionSteps = 2;\ndoEstimation = 0;\n');
+    fprintf(fid, 'numOfPC1 = 45;\nnumOfPC2 = 30;\n');
+    fprintf(fid, 'algoType = 1;\nscaleType = 2;\n');
+    fprintf(fid, 'icaOptions = {''posact'', ''off'', ''sphering'', ''on'', ''bias'', ''on'', ''extended'', 0};\n');
+    fprintf(fid, 'parallel_info.mode = ''serial'';\nparallel_info.num_workers = 1;\nperfType = 2;\n');
+    fclose(fid);
+    fprintf('  batch config 已自动生成 (%d 被试)\n', n_subj);
+
     icatb_batch_file_run(batch_file);
 else
     fprintf('>>> GIFT 结果已存在，直接加载\n');
@@ -66,15 +109,25 @@ for c = 1:n_comp
     comp_3d(:,:,:,c) = vol;
 end
 
-% 各被试时间序列（590×30 per subject）
+% 各被试时间序列
 fprintf('  加载各被试时间序列 ...\n');
-subj_tc = zeros(n_subj, n_comp, 590);
+tc_all = {}; n_tp = [];
 for s = 1:n_subj
     f = fullfile(ica_root, sprintf('MDD_BD_ICA_sub%03d_timecourses_ica_s1_.nii', s));
     V = spm_vol(f);
-    tc = spm_read_vols(V);   % [590×30×1]
-    subj_tc(s, :, :) = tc';  % [30×590]
-    fprintf('    被试 %d (%s): TC shape [%s]\n', s, subjects{s}, sprintf('%d ', size(tc)));
+    tc = spm_read_vols(V);   % [nTP×30×1]
+    tc_all{s} = tc';
+    n_tp(s) = size(tc, 1);
+    fprintf('    被试 %d (%s): %d TP\n', s, subjects{s}, n_tp(s));
+end
+% 统一到最小时长（部分被试 BOLD 时间点不足 600）
+min_tp = min(n_tp);
+if min_tp < max(n_tp)
+    fprintf('  统一截断到 %d 个时间点（最短被试）\n', min_tp);
+end
+subj_tc = zeros(n_subj, n_comp, min_tp);
+for s = 1:n_subj
+    subj_tc(s, :, :) = tc_all{s}(:, 1:min_tp);
 end
 
 %% ====== 第三步：成分识别 ======
@@ -85,7 +138,7 @@ fprintf('  计算频谱特征 ...\n');
 lf_ratio = zeros(n_comp, 1);
 for c = 1:n_comp
     tc_mean = squeeze(mean(subj_tc(:, c, :), 1));  % 所有被试平均
-    nfft = 2^nextpow2(590);
+    nfft = 2^nextpow2(min_tp);
     f = (0:nfft-1)/nfft * (1/TR_sec);
     tc_fft = abs(fft(tc_mean, nfft));
     low = sum(tc_fft(f >= 0.01 & f <= 0.08));
