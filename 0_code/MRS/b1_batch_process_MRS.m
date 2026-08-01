@@ -1,19 +1,25 @@
 % batch_process_MRS.m
 % 批处理 D:\MRI\data\MRS 下所有未处理的 .7 文件
 % 基于 pywu_OspreyProcessing.m，核心处理步骤完全不变
-% 如果 series 目录下已有 results 文件夹则跳过
+% 输出（results）写入 outputRoot（默认 D:\MRI\results_MRS），与原始数据分离，
+% 便于分析完成后将庞大的原始数据挪到移动硬盘；已处理序列（outputRoot 下有
+% 非空 results）自动跳过。
 %
 % 用法：在 MATLAB 中运行此脚本，工作目录设为 D:\MRI\Osprey
 
 close all; clear all; clc;
 
 %% ===== 路径设置 =====
-ospreyRoot = 'D:\MRI\Osprey\';  % 自动获取脚本所在目录
+ospreyRoot = 'D:\MRI\Osprey\';  % Osprey 安装目录（含 Toolbox_Osprey / Toolbox_SPM12）
 addpath(genpath(fullfile(ospreyRoot, 'Toolbox_Osprey')));
 addpath(genpath(fullfile(ospreyRoot, 'Toolbox_SPM12')));
 addpath(ospreyRoot);
 
-dataFolder = 'D:\MRI\data\MRS';
+dataFolder = 'D:\MRI\data\MRS';      % 原始数据根目录（分析后可整体挪走）
+outputRoot = 'D:\MRI\results_MRS';   % 输出根目录（与原始数据分离！）
+
+% 说明：输出写到 outputRoot\<subjID>\<seriesNum>\results\，与原始数据分开存放。
+% 分析完成后可将庞大的原始数据（dataFolder）挪到移动硬盘，结果不受影响。
 
 %% ===== 扫描所有待处理的 .7 文件 =====
 % 结构：dataFolder/<subjID>/<seriesNum>/P#####.7
@@ -34,6 +40,7 @@ subjList = validSubj;
 fprintf('========================================\n');
 fprintf('  MRS 批处理脚本 (Osprey 2.4.0)\n');
 fprintf('  数据目录: %s\n', dataFolder);
+fprintf('  输出目录: %s (与原始数据分离)\n', outputRoot);
 fprintf('  发现 %d 个被试目录\n', length(subjList));
 fprintf('========================================\n\n');
 
@@ -52,15 +59,15 @@ for s = 1:length(subjList)
             continue;
         end
 
-        % 检查 results 是否已存在且非空
-        resultsDir = fullfile(seriesPath, 'results');
+        % 检查 results 是否已存在且非空（输出与原始数据分离，位于 outputRoot 下）
+        resultsDir = fullfile(outputRoot, subjID, seriesList{i}, 'results');
         if isfolder(resultsDir)
             rFiles = dir(resultsDir);
             rFiles = rFiles(~ismember({rFiles.name}, {'.', '..'}));
             if ~isempty(rFiles)
                 skipped = skipped + 1;
-                fprintf('[跳过] %s/%s — results 已存在 (%d 个文件)\n', ...
-                    subjID, seriesList{i}, length(rFiles));
+                fprintf('[跳过] %s/%s — results 已存在 (%d 个文件, %s)\n', ...
+                    subjID, seriesList{i}, length(rFiles), resultsDir);
                 continue;
             end
         end
@@ -121,8 +128,10 @@ for t = 1:length(tasks)
             mkdir(task.resultsDir);
         end
 
-        % 生成 job 文件（内容与原脚本完全一致）
-        jobFileName = fullfile(dataFolder, ['job_', task.subjID, '_', task.seriesNum, '.m']);
+        % 生成 job 文件（内容与原脚本完全一致；job 文件也写到输出根目录，
+        % 避免原始数据挪走后残留）
+        if ~isfolder(outputRoot), mkdir(outputRoot); end
+        jobFileName = fullfile(outputRoot, ['job_', task.subjID, '_', task.seriesNum, '.m']);
         fileID = fopen(jobFileName, 'wt');
 
         % --- 序列类型 ---
