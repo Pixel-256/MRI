@@ -22,5 +22,5 @@ python make_subjects_summary.py
   - A：5≤CrSNR<10 且 CrFWHM<13；B：其余达标
   - 例外 3 条（旧表手工因素）：31518/8、31579/14、35218/12
 - **E:I**：主列 `E:I (Glx/GABA)`（与 v2 一致），附 `Glu/GABA`
-- 输出：`MRS_all_subjects_summary_v3.xlsx`（'MRS Results' + 'Quality Summary' 两个 sheet）、`quality_diff_v2_v3.csv`（与旧表 Quality 差异报告）
+- 输出（默认到 `result\MRS\`，分析结果目录）：`MRS_all_subjects_summary_v3.xlsx`（'MRS Results' + 'Quality Summary' 两个 sheet）、`quality_diff_v2_v3.csv`（与旧表 Quality 差异报告）、`mapping_review.csv`
 - 质控指标阈值依据：专家共识（水 FWHM<13Hz、单次 SNR≥3、频率漂移<15Hz）+ 项目质量报告阈值

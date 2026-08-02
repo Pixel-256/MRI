@@ -33,9 +33,9 @@ import openpyxl
 CONFIG = {
     'results_root': r'D:\MRI\results_MRS',
     'legacy_summary': r'D:\MRI\data\MRS\MRS_all_subjects_summary_v2.xlsx',
-    'out': r'D:\MRI\data\MRS\MRS_all_subjects_summary_v3.xlsx',
-    'out_mapping_review': r'D:\MRI\data\MRS\mapping_review.csv',
-    'out_qc_diff': r'D:\MRI\data\MRS\quality_diff_v2_v3.csv',
+    'out': r'D:\MRI\result\MRS\MRS_all_subjects_summary_v3.xlsx',
+    'out_mapping_review': r'D:\MRI\result\MRS\mapping_review.csv',
+    'out_qc_diff': r'D:\MRI\result\MRS\quality_diff_v2_v3.csv',
     # Quality 五级规则（反推自旧表 v2；X 为硬性排除，先判定）
     'quality_rules': {
         'AAA': {'min_snr': 20, 'max_fwhm': 8.0},
