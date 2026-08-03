@@ -32,7 +32,7 @@ import openpyxl
 
 CONFIG = {
     'results_root': r'D:\MRI\results_MRS',
-    'legacy_summary': r'D:\MRI\result\MRS\MRS_all_subjects_summary_v3.xlsx',
+    'legacy_summary': r'D:\MRI\result\MRS\MRS_all_subjects_summary_v4.xlsx',
     'out': r'D:\MRI\result\MRS\MRS_all_subjects_summary_v3.xlsx',
     'out_mapping_review': r'D:\MRI\result\MRS\mapping_review.csv',
     'out_qc_diff': r'D:\MRI\result\MRS\quality_diff_v2_v3.csv',
@@ -236,13 +236,33 @@ def main():
     rows.sort(key=lambda r: (int(r['Subject']) if r['Subject'].isdigit() else 1e18,
                              int(r['Series']) if r['Series'].isdigit() else 1e18))
 
-    # 写 xlsx
+    # 写 xlsx（含颜色标注：E:I 与 Quality 列，规则与 v2 表一致）
+    from openpyxl.styles import PatternFill
+    FILL_RED = PatternFill('solid', fgColor='FFC7CE')   # 异常
+    FILL_YEL = PatternFill('solid', fgColor='FFEB9C')   # 偏低/边缘
+    FILL_GRN = PatternFill('solid', fgColor='C6EFCE')   # 良好
+    ei_idx = HEADER.index('E:I (Glx/GABA)') + 1
+    q_idx = HEADER.index('Quality') + 1
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = 'MRS Results'
     ws.append(HEADER)
     for r in rows:
         ws.append([fmt(r[h]) for h in HEADER])
+        ri = ws.max_row
+        ei = r['E:I (Glx/GABA)']
+        if ei is not None and not (isinstance(ei, float) and ei != ei):  # 非 NaN
+            if ei >= 6:
+                ws.cell(ri, ei_idx).fill = FILL_RED
+            elif ei < 2:
+                ws.cell(ri, ei_idx).fill = FILL_YEL
+        qv = r['Quality']
+        if qv in ('AAA', 'AA'):
+            ws.cell(ri, q_idx).fill = FILL_GRN
+        elif qv in ('A', 'B'):
+            ws.cell(ri, q_idx).fill = FILL_YEL
+        elif qv == 'X':
+            ws.cell(ri, q_idx).fill = FILL_RED
     # 汇总 sheet
     ws2 = wb.create_sheet('Quality Summary')
     from collections import Counter
