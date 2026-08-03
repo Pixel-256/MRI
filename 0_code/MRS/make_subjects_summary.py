@@ -32,10 +32,11 @@ import openpyxl
 
 CONFIG = {
     'results_root': r'D:\MRI\results_MRS',
-    'legacy_summary': r'D:\MRI\data\MRS\MRS_all_subjects_summary_v2.xlsx',
+    'legacy_summary': r'D:\MRI\result\MRS\MRS_all_subjects_summary_v3.xlsx',
     'out': r'D:\MRI\result\MRS\MRS_all_subjects_summary_v3.xlsx',
     'out_mapping_review': r'D:\MRI\result\MRS\mapping_review.csv',
     'out_qc_diff': r'D:\MRI\result\MRS\quality_diff_v2_v3.csv',
+    'mapping_extra': r'D:\MRI\result\MRS\mapping_extra.xlsx',   # 补充映射（MDD/BD 组等）
     # Quality 五级规则（反推自旧表 v2；X 为硬性排除，先判定）
     'quality_rules': {
         'AAA': {'min_snr': 20, 'max_fwhm': 8.0},
@@ -205,7 +206,12 @@ def main():
     print('=' * 60)
 
     mapping = load_mapping(args.legacy)
-    print(f'[1] 映射表: {len(mapping)} 条 (Subject,Series)->BrainRegion')
+    if os.path.exists(CONFIG['mapping_extra']):
+        extra = load_mapping(CONFIG['mapping_extra'])
+        mapping.update(extra)
+        print(f'[1] 映射表: {len(mapping)} 条 (基础 {len(mapping)-len(extra)} + 补充 {len(extra)})')
+    else:
+        print(f'[1] 映射表: {len(mapping)} 条 (Subject,Series)->BrainRegion')
 
     series = collect_series(args.results_root)
     print(f'[2] 扫描 results: {len(series)} 个序列')
