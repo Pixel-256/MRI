@@ -164,12 +164,21 @@ for s = 1:length(info)
     if ~exist(final_dir, 'dir'); fprintf('⏭ 无 FinalOutput\n'); continue; end
 
     src_4d = fullfile(final_dir, 'merged_4d.nii');
+    if exist(src_4d, 'file')
+        try
+            check_bold_qc(src_4d, 10, 'error');
+        catch ME
+            fprintf('  QC fail, delete and rebuild: %s\n', ME.message);
+            delete(src_4d);
+        end
+    end
     if ~exist(src_4d, 'file')
         sr = dir(fullfile(final_dir, 'sr*.nii'));
         if isempty(sr); fprintf('⏭ 无 sr*.nii\n'); continue; end
         src_4d = fullfile(final_dir, 'temp_4d_dartel.nii');
         merge_3d_to_4d(final_dir, src_4d, 'sr*.nii');
     end
+    check_bold_qc(src_4d, 10, 'error');
 
     % flowfield
     ff = fullfile(tmp_dir, [sname '_flowfield.nii']);
@@ -187,6 +196,10 @@ for s = 1:length(info)
 
     try
         spm_jobman('run', matlabbatch);
+        wfiles = dir(fullfile(final_dir, 'wtemp_4d*.nii'));
+        for wi = 1:numel(wfiles)
+            check_bold_qc(fullfile(final_dir, wfiles(wi).name), 10, 'error');
+        end
         fprintf('✅\n'); success = success + 1;
     catch ME
         fprintf('❌ %s\n', ME.message); failed = failed + 1;

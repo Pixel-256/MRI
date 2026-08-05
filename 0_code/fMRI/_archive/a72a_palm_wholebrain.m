@@ -27,12 +27,23 @@ seeds = {'DLPFC_L','DLPFC_R','rACC','sgACC','Thalamus_L','Thalamus_R',...
 
 %% 设计矩阵：两群体均值模型
 %  MDD → [1 0]    BD → [0 1]
-Predictor = [
-    1, 0;   % Huang_Ji       MDD
-    1, 0;   % Qian_Jin_Hao   MDD
-    0, 1;   % Xiong_Yi_Qi    BD
-    0, 1    % Zhang_Yan      BD
-];
+subjects = subject_info('subjects');
+group_label = subject_info('group_label');
+keep = false(numel(subjects), 1);
+for s = 1:numel(subjects)
+    f = fullfile(fc_root, subjects{s}, ['zFC_' seeds{1} '.nii']);
+    keep(s) = exist(f, 'file');
+end
+subjects = subjects(keep);
+group_label = group_label(keep);
+Predictor = zeros(numel(subjects), 2);
+for s = 1:numel(subjects)
+    if group_label(s) == 1
+        Predictor(s, :) = [1, 0];
+    else
+        Predictor(s, :) = [0, 1];
+    end
+end
 Contrast = [1, -1];   % MDD > BD
 
 %% PALM 参数

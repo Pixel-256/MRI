@@ -178,6 +178,14 @@ for s = 1:length(valid_subjects)
     % 降采样至 3mm（SPM coreg write + 轴对齐参考图像，正确处理旋转矩阵）
     src_4d = bold_files{s};
     resliced_4d = fullfile(subj_fc_dir, 'resampled_3mm.nii');
+    if exist(resliced_4d, 'file')
+        try
+            check_bold_qc(resliced_4d, 10, 'error');
+        catch ME
+            fprintf('  QC fail, delete and rebuild: %s\n', ME.message);
+            delete(resliced_4d);
+        end
+    end
     if ~exist(resliced_4d, 'file')
         fprintf('  降采样至 3mm...\n');
 
@@ -235,6 +243,7 @@ for s = 1:length(valid_subjects)
             error('降采样失败: %s 移动失败', resliced_4d);
         end
     end
+    check_bold_qc(resliced_4d, 10, 'error');
     bold_files{s} = resliced_4d;
 
     % 从降采样后的 3mm 数据生成脑掩膜
