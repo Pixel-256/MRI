@@ -28,13 +28,12 @@ outputRoot = 'D:\MRI\results_MRS';   % 输出根目录（与原始数据分离�
 subjList = GetFileList(dataFolder);
 
 % 排除非被试目录（如 .xlsx 文件、报错文件夹等）
-% 接受数字被试目录 + 数据组目录（MDDxx/BDxx）
+% 接受数字被试目录
 validSubj = {};
 for s = 1:length(subjList)
     subjPath = fullfile(dataFolder, subjList{s});
     if isfolder(subjPath) && ...
-            (~isempty(regexp(subjList{s}, '^\d+$', 'once')) || ...
-             ~isempty(regexp(subjList{s}, '^(MDD|BD)\d+$', 'once')))
+            (~isempty(regexp(subjList{s}, '^\d+$', 'once')))
         validSubj{end+1} = subjList{s}; %#ok<SAGROW>
     end
 end
