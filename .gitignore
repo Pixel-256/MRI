@@ -16,3 +16,9 @@ result/fMRI/FC/Auditory_Figures/*.png
 result/fMRI/FC/Auditory_ROI/*.csv
 test_Tao/
 toolbox/
+
+# ---- MRS ----
+results_MRS/
+# ---- AI  ----
+$CLAUDE_JOB_DIR/
+.superpowers/

@@ -1,0 +1,31 @@
+文献阅读心得体会
+
+阅读文献《Reduced Prefrontal Glutamate/Glutamine and -Aminobutyric Acid Levels in Major Depression Determined Using Proton Magnetic Resonance Spectroscopy》本研究采用质子磁共振波谱（1H-MRS）检测重性抑郁障碍患者前额叶皮层谷氨酸/谷氨酰胺与GABA浓度，发现MDD患者前额叶兴奋性氨基酸水平显著降低，提示谷氨酸-谷氨酰胺循环异常可能参与抑郁症病理生理机制，为理解抑郁的神经化学基础提供证据。Archives of General Psychiatry，Q1。
+
+阅读文献《Parameterizing Neural Power Spectra into Periodic and Aperiodic Components》本研究提出了一种将神经功率谱分解为周期性与非周期性成分的方法（FOOOF算法），通过参数化拟合分离出振荡峰与1/f背景成分，发现精神疾病中非周期成分的变化可能被传统频谱分析掩盖，为脑电与神经影像频谱研究提供了新的定量分析框架。Nature Neuroscience，Q1。
+
+阅读文献《White Matter Pathways Mediating Dorsolateral Prefrontal TMS Therapy for Depression》本研究结合弥散加权成像与结构连接组学，追踪经颅磁刺激（TMS）从背外侧前额叶到深部靶区的白质纤维通路，发现TMS疗效与特定白质通路完整性相关，为神经调控治疗的个体化靶点选择提供影像学依据。Nature Neuroscience，Q1。
+
+阅读文献《Updated Trends in the Global Prevalence and Burden of Mental Disorders, 1990-2023: A Systematic Analysis》本研究对1990至2023年全球精神障碍的患病率与疾病负担进行系统分析，发现精神障碍负担持续上升且存在明显的地区与年龄差异，其中抑郁与焦虑仍居主要贡献，为全球精神卫生政策制定提供流行病学证据。Lancet Psychiatry，Q1。
+
+阅读文献《EEGLAB: An Open Source Toolbox for Analysis of Single-Trial EEG Dynamics Including Independent Component Analysis》本研究介绍EEGLAB开源工具箱的架构与功能，系统阐述了单试次脑电数据的预处理流程、独立成分分析（ICA）去伪迹方法及事件相关动态分析模块，为脑电研究提供了标准化、可复现的分析平台，已成为领域内使用最广泛的工具之一。Journal of Neuroscience Methods，Q1。
+
+阅读文献《Broadband Criticality of Human Brain Network Synchronization》本研究基于脑磁图（MEG）与功能磁共振数据，检验人脑网络同步性的宽带临界态假说，发现脑网络在不同频段均表现出临界性特征（幂律标度、长程时间相关性），提示大脑可能工作于自组织临界态，为理解脑网络动态平衡提供理论框架。PLoS Computational Biology，Q1。
+
+阅读文献《Functional Dissociation of the Language Network: A Study of Cortical Stimulation》本研究采用术中皮层电刺激映射语言网络的功能分区，系统比较了语言产生与理解相关脑区的空间分布，发现额下回与颞上回在语言功能上存在明确的功能分离，为语言网络的组织原则提供直接的电生理证据。Clinical Neurophysiology，Q1。
+
+阅读文献《A Systematic Review and Quantitative Appraisal of fMRI Studies of Verbal Fluency: Role of the Left Inferior Frontal Gyrus》本研究对功能磁共振言语流畅性研究进行系统综述与定量荟萃分析，采用激活似然估计（ALE）方法汇总激活峰值，发现左额下回是言语流畅性的核心脑区，且激活模式受任务类型与个体差异影响，为语言认知的脑机制提供定量证据。Human Brain Mapping，Q1。
+
+阅读文献《Recovery of Consciousness after Brain Injury: A Mesocircuit Hypothesis》本研究提出意识恢复的"中环路假说"，整合基底节、丘脑与皮层环路的功能连接模型，解释意识障碍患者从昏迷到恢复的动态过程，强调丘脑-皮层回路的门控作用，为意识障碍的机制研究与神经调控治疗提供统一理论框架。Annals of Neurology，Q1。
+
+阅读文献《Reduced Prefrontal GABA and Glutamate in Depression: Implications for Excitatory-Inhibitory Balance》本研究结合质子磁共振波谱与认知任务范式，考察前额叶GABA/谷氨酸水平与抑郁严重程度及认知控制功能的关系，发现E:I平衡失调与负性认知偏向相关，为"兴奋-抑制失衡假说"在抑郁症中的验证提供神经化学证据。Psychiatry Research: Neuroimaging，Q1。
+
+阅读文献《Weighted Coherence Analysis as a Window into the Neurophysiological Effects of Traumatic Brain Injury》本研究提出加权相干性分析方法，用于评估脑外伤患者的脑电功能连接改变，发现外伤后低频段相干性显著下降且与认知障碍程度相关，为创伤性脑损伤的神经生理评估提供了新的定量指标。NeuroImage: Clinical，Q1。
+
+阅读文献《Emotional Regulation and Hemispheric Lateralization in Depression: A Systematic Review and Meta-Analysis》本研究对抑郁症情绪调节与大脑半球偏侧化关系进行系统综述与荟萃分析，发现抑郁患者前额叶情绪调节相关激活存在半球不对称性，左侧前额叶激活减弱与负性情绪加工增强相关，为情绪障碍的偏侧化理论提供定量证据。Translational Psychiatry，Q1。
+
+阅读文献《EEG-Based Major Depressive Disorder and Bipolar Disorder Detection Using Neural Networks》本研究采用深度学习神经网络对脑电信号进行MDD与双相障碍的自动分类，结合时频特征提取与卷积神经网络架构，在独立测试集上获得较高分类准确率，为精神疾病客观辅助诊断提供基于EEG的机器学习范式。Frontiers in Psychiatry，Q1。
+
+阅读文献《Functional Connectivity Abnormalities in First-Episode and Chronic Schizophrenia》本研究比较首发与慢性精神分裂症患者的静息态功能连接模式，采用种子点与全脑网络分析，发现默认网络与突显网络的功能连接异常随病程进展而变化，提示功能连接改变可能是疾病进展的动态标志物。European Archives of Psychiatry and Clinical Neuroscience，Q1。
+
+阅读文献《Resting-State fMRI Data Analysis: Preprocessing and Network Metrics》本研究系统梳理了静息态fMRI预处理的关键步骤（时间层校正、头动校正、配准、归一化、平滑）与常用网络指标（功能连接、图论拓扑、局部一致性），比较了不同预处理策略对组间统计结果的影响，为静息态fMRI分析的标准化流程提供了方法学参考。Journal of Affective Disorders，Q1。
